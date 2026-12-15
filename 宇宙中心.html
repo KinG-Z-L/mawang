@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>宇宙中心 · 麻旺镇 | MAWANG TOWN</title>
+<meta name="description" content="宇宙中心·麻旺镇：一份不太正经但尽量准确的乡镇介绍。电影式短片 + 数据卡 + 小镇档案。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='20' fill='%23e8b45a'/%3E%3Cellipse cx='32' cy='32' rx='30' ry='10' fill='none' stroke='%23f6d48b' stroke-width='3' transform='rotate(-24 32 32)'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   宇宙中心 · 麻旺镇  —  tokens
+   ============================================================ */
+:root{
+  --bg:#05060d;
+  --ink:#f3efe6;
+  --muted:rgba(243,239,230,.62);
+  --gold:#e8b45a;
+  --gold2:#f6d48b;
+  --line:rgba(255,255,255,.09);
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",Georgia,serif;
+  --mono:"SFMono-Regular","JetBrains Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(232,180,90,.35); color:#fff}
+img,svg{display:block}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold2); outline-offset:3px}
+
+/* ============================================================
+   FILM
+   ============================================================ */
+.film{
+  position:relative; width:100%; height:100vh; height:100svh; min-height:600px;
+  overflow:hidden; background:#05060d; isolation:isolate;
+  cursor:pointer; user-select:none; -webkit-user-select:none;
+}
+.film.idle{cursor:none}
+#stars{position:absolute; inset:0; z-index:0; width:100%; height:100%}
+
+.scene{
+  position:absolute; inset:0; z-index:1;
+  opacity:0; visibility:hidden;
+  background:#05060d;
+  transition:opacity 1.3s ease, visibility 0s linear 1.3s;
+  pointer-events:none;
+}
+.scene.is-active{
+  z-index:3; opacity:1; visibility:visible;
+  transition:opacity 1.3s ease;
+}
+.scene.scene-space{background:transparent}
+
+.art{position:absolute; inset:0; transform:scale(1.02); will-change:transform}
+.art svg{width:100%; height:100%}
+.scene.is-active .art{
+  transform:scale(1.13);
+  transition:transform 17s cubic-bezier(.12,.6,.25,1);
+}
+
+.scrim{position:absolute; inset:0; z-index:2; pointer-events:none}
+.scrim.left{background:linear-gradient(90deg, rgba(4,6,14,.94) 0%, rgba(4,6,14,.78) 32%, rgba(4,6,14,.2) 62%, rgba(4,6,14,0) 82%)}
+.scrim.right{background:linear-gradient(270deg, rgba(4,6,14,.94) 0%, rgba(4,6,14,.78) 32%, rgba(4,6,14,.2) 62%, rgba(4,6,14,0) 82%)}
+.scrim.soft{background:radial-gradient(70% 70% at 50% 48%, rgba(4,6,14,.55) 0%, rgba(4,6,14,.15) 55%, rgba(4,6,14,0) 100%)}
+
+.scene-copy{
+  position:absolute; inset:0; z-index:3;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(84px,12vh,120px) clamp(24px,8vw,130px) clamp(100px,15vh,136px);
+}
+.scene-copy.center{align-items:center; text-align:center}
+.scene-copy.left{align-items:flex-start; text-align:left}
+.scene-copy.right{align-items:flex-end; text-align:left}
+.scene-copy > *{max-width:640px}
+.scene-copy.center > *{max-width:900px}
+
+/* text reveal inside scenes */
+.scene [data-r]{
+  opacity:0; transform:translateY(28px); filter:blur(8px);
+}
+.scene.is-active [data-r]{
+  opacity:1; transform:none; filter:blur(0);
+  transition:opacity .95s ease, transform .95s cubic-bezier(.2,.7,.2,1), filter .95s ease;
+  transition-delay:calc(.4s + var(--i,0) * .16s);
+}
+
+.kicker{
+  font:600 12px/1.4 var(--mono); letter-spacing:.28em; color:var(--gold);
+  text-transform:uppercase; display:flex; align-items:center; gap:12px;
+  margin:0 0 20px;
+}
+.kicker::before{content:""; width:34px; height:1px; background:var(--gold); opacity:.75; flex:none}
+.center .kicker{justify-content:center}
+.center .kicker::after{content:""; width:34px; height:1px; background:var(--gold); opacity:.75; flex:none}
+
+.scene h1,.scene h2{margin:0; font-family:var(--serif); font-weight:700; color:#f8f3e8}
+.scene h2{
+  font-size:clamp(28px,3.7vw,48px); line-height:1.32; letter-spacing:.03em;
+  text-shadow:0 4px 30px rgba(0,0,0,.55);
+}
+.scene .lead{
+  margin:24px 0 0; font-size:clamp(14.5px,1.22vw,17.5px); line-height:1.95;
+  color:rgba(243,239,230,.8); letter-spacing:.02em; max-width:33em;
+  text-shadow:0 2px 16px rgba(0,0,0,.6);
+}
+.center .lead{margin-left:auto; margin-right:auto; max-width:42em}
+
+/* chips */
+.chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:26px}
+.center .chips{justify-content:center}
+.chips span{
+  font:500 12px/1 var(--mono); letter-spacing:.1em; color:#f2dcae;
+  padding:8px 13px; border-radius:999px;
+  border:1px solid rgba(232,180,90,.3); background:rgba(232,180,90,.08);
+  backdrop-filter:blur(4px); white-space:nowrap;
+}
+
+/* mini stats */
+.mini-stats{display:flex; flex-wrap:wrap; gap:clamp(20px,3vw,46px); margin-top:32px}
+.center .mini-stats{justify-content:center}
+.mini-stats b{
+  display:block; font-family:Georgia,"Times New Roman",var(--serif); font-weight:700;
+  font-size:clamp(28px,2.9vw,40px); line-height:1; color:var(--gold2); letter-spacing:.01em;
+}
+.mini-stats span{display:block; margin-top:9px; font-size:12px; letter-spacing:.12em; color:rgba(243,239,230,.55)}
+
+/* scene 0 */
+.opener{font-size:clamp(46px,7.6vw,108px) !important; letter-spacing:.06em; line-height:1.15 !important}
+.opener-sub{margin:26px 0 0; font-family:var(--serif); font-size:clamp(19px,2.3vw,30px); line-height:1.7; color:rgba(243,239,230,.86); letter-spacing:.04em}
+.opener-note{margin:34px 0 0; font:400 12.5px/1.6 var(--mono); letter-spacing:.22em; color:rgba(243,239,230,.5)}
+
+/* scene 1 : title */
+.title-wrap{position:relative; display:grid; place-items:center; padding:clamp(8px,3vh,28px) 0}
+.orbit{position:absolute; left:50%; top:50%; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none}
+.orbit.o1{width:clamp(300px,44vw,560px); aspect-ratio:1; border:1px solid rgba(232,180,90,.24)}
+.orbit.o2{width:clamp(430px,64vw,800px); aspect-ratio:1; border:1px dashed rgba(232,180,90,.16)}
+.orb-spin{position:absolute; inset:-1px; animation:spin 26s linear infinite}
+.orb-spin.rev{animation:spin 46s linear infinite reverse}
+.planet{
+  position:absolute; left:50%; top:-6px; width:12px; height:12px; margin-left:-6px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fff3d6, #e8b45a 58%, #8a5a1e);
+  box-shadow:0 0 18px 4px rgba(232,180,90,.55);
+}
+.planet.p2{
+  width:8px; height:8px; margin-left:-4px; top:-4px;
+  background:radial-gradient(circle at 35% 35%, #e6f4ff, #7fb6e8 58%, #2f5f9e);
+  box-shadow:0 0 14px 3px rgba(127,182,232,.5);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mega{
+  position:relative; margin:0; font-family:var(--serif); font-weight:700;
+  font-size:clamp(108px,20vw,240px); line-height:1.02; letter-spacing:.06em; text-indent:.06em;
+  background:linear-gradient(180deg,#fff9ea 0%,#f5d391 40%,#d99c42 76%,#9a6a25 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 12px 44px rgba(232,180,90,.3));
+}
+.title-en{margin:6px 0 0; font:600 12px/1.6 var(--mono); letter-spacing:.36em; color:var(--gold2)}
+.title-en em{font-style:normal; color:rgba(243,239,230,.55)}
+
+/* hud corners */
+.hud{position:absolute; inset:clamp(72px,10vh,112px) clamp(18px,3.6vw,52px); z-index:4; pointer-events:none}
+.hud i{position:absolute; width:26px; height:26px; border:0 solid rgba(232,180,90,.5)}
+.hud .tl{left:0; top:0; border-left-width:1px; border-top-width:1px}
+.hud .tr{right:0; top:0; border-right-width:1px; border-top-width:1px}
+.hud .bl{left:0; bottom:0; border-left-width:1px; border-bottom-width:1px}
+.hud .br{right:0; bottom:0; border-right-width:1px; border-bottom-width:1px}
+
+/* scene 7 : finale */
+.dawn{
+  position:absolute; left:50%; bottom:-46vmax; width:150vmax; height:78vmax; margin-left:-75vmax;
+  border-radius:50%; z-index:1; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(246,196,120,.55) 0%, rgba(240,170,95,.22) 38%, rgba(120,90,140,.08) 62%, rgba(0,0,0,0) 78%);
+  filter:blur(8px);
+}
+.horizon{position:absolute; left:0; right:0; bottom:0; height:34%; z-index:1; pointer-events:none; opacity:.9}
+.horizon svg{width:100%; height:100%}
+.finale-line{
+  margin:26px 0 0; font-family:var(--serif); font-weight:700; color:#f8f3e8;
+  font-size:clamp(24px,3.4vw,46px); line-height:1.5; letter-spacing:.04em;
+  text-shadow:0 6px 34px rgba(0,0,0,.6);
+}
+.finale-line em{
+  font-style:normal;
+  background:linear-gradient(180deg,#fff3d8,#f1c87e 55%,#d79a41);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.finale-note{margin:26px 0 0; font-size:13.5px; letter-spacing:.14em; color:rgba(243,239,230,.55)}
+.finale-actions{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:36px; pointer-events:auto}
+
+/* buttons */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px;
+  font:500 14px/1 var(--sans); letter-spacing:.08em; cursor:pointer;
+  border:1px solid transparent; text-decoration:none; white-space:nowrap;
+  transition:transform .3s, box-shadow .3s, background .3s, border-color .3s, color .3s;
+}
+.btn.gold{
+  background:linear-gradient(135deg,#f8d996,#e2a94c); color:#1c1305;
+  box-shadow:0 12px 32px -10px rgba(232,180,90,.65);
+}
+.btn.gold:hover{transform:translateY(-2px); box-shadow:0 18px 44px -10px rgba(232,180,90,.8)}
+.btn.ghost{border-color:rgba(243,239,230,.26); color:var(--ink); background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:var(--gold); color:var(--gold2); transform:translateY(-2px)}
+
+/* film overlays */
+.grain{
+  position:absolute; inset:-25%; z-index:4; pointer-events:none; opacity:.07;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  animation:grain 1.1s steps(4) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-4%)}
+  75%{transform:translate(-4%,-2%)} 100%{transform:translate(0,0)}
+}
+.vignette{
+  position:absolute; inset:0; z-index:4; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(3,4,10,.72) 0%, rgba(3,4,10,0) 16%, rgba(3,4,10,0) 72%, rgba(3,4,10,.86) 100%),
+    radial-gradient(120% 90% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%);
+}
+.film-top{
+  position:absolute; top:0; left:0; right:0; z-index:6;
+  display:flex; justify-content:space-between; align-items:center; gap:16px;
+  padding:clamp(16px,3vh,26px) clamp(18px,4vw,48px);
+  font:500 11.5px/1 var(--mono); letter-spacing:.24em; color:rgba(243,239,230,.58);
+  text-transform:uppercase; pointer-events:none;
+}
+.film-top .ft-brand{display:flex; align-items:center; gap:10px; color:rgba(243,239,230,.78)}
+.film-top .ft-brand i{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px 2px rgba(232,180,90,.7)}
+.film-top .ft-counter{color:var(--gold2); white-space:nowrap}
+.film-top .ft-counter span{color:rgba(243,239,230,.45)}
+
+.film-ui{
+  position:absolute; left:0; right:0; bottom:0; z-index:7;
+  padding:0 clamp(16px,4vw,44px) clamp(16px,3vh,24px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+.film.idle .film-ui{opacity:0; transform:translateY(10px); pointer-events:none}
+
+.segs{display:flex; gap:6px; margin-bottom:14px}
+.seg{position:relative; flex:1; height:16px; padding:0; border:0; background:transparent; cursor:pointer}
+.seg::before{
+  content:""; position:absolute; left:0; right:0; top:6px; height:3px; border-radius:3px;
+  background:rgba(255,255,255,.17); transition:background .3s;
+}
+.seg:hover::before{background:rgba(255,255,255,.34)}
+.seg i{
+  position:absolute; left:0; top:6px; height:3px; width:0%; border-radius:3px;
+  background:linear-gradient(90deg,#e8b45a,#f6d48b);
+  box-shadow:0 0 12px rgba(232,180,90,.65); pointer-events:none;
+}
+.ui-row{display:flex; align-items:center; gap:12px; min-height:44px}
+.ib{
+  width:38px; height:38px; border-radius:50%; flex:none; padding:0;
+  border:1px solid rgba(255,255,255,.2); background:rgba(10,12,24,.42);
+  color:#f3efe6; display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:border-color .3s, color .3s, background .3s, transform .3s;
+  backdrop-filter:blur(6px);
+}
+.ib:hover{border-color:var(--gold); color:var(--gold2); background:rgba(232,180,90,.12)}
+.ib:active{transform:scale(.94)}
+.ib svg{width:15px; height:15px; fill:currentColor}
+.ib#btnPlay{width:44px; height:44px; border-color:rgba(232,180,90,.55); color:var(--gold2)}
+.ib#btnPlay svg{width:16px; height:16px}
+.ic-pause,.ic-replay{display:none}
+.film.playing .ic-play{display:none}
+.film.playing .ic-pause{display:block}
+.film.ended .ic-play{display:none}
+.film.ended .ic-replay{display:block}
+.time{font:500 12px/1 var(--mono); letter-spacing:.12em; color:rgba(243,239,230,.72); margin-left:4px; white-space:nowrap}
+.scene-name{font-size:12.5px; letter-spacing:.16em; color:rgba(243,239,230,.52); margin-left:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ui-right{margin-left:auto; display:flex; align-items:center; gap:10px}
+.ib.sound{width:auto; border-radius:999px; padding:0 14px; height:34px; gap:8px; font-size:12px; letter-spacing:.1em; color:rgba(243,239,230,.72)}
+.ib.sound.on{border-color:rgba(232,180,90,.6); color:var(--gold2); background:rgba(232,180,90,.12)}
+.ib.sound svg{width:13px; height:13px}
+
+/* svg scene animations */
+.mist{animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-50px)} to{transform:translateX(70px)}}
+.flow{stroke-dasharray:20 30; animation:flow 3.4s linear infinite}
+.flow.f2{animation-duration:2.6s}
+.flow.f3{animation-duration:4.2s}
+@keyframes flow{to{stroke-dashoffset:-100}}
+.streak{animation:streak 4.6s cubic-bezier(.45,0,.85,.55) infinite; transform-box:fill-box; transform-origin:center bottom}
+@keyframes streak{
+  0%{transform:translateY(70px) scale(1); opacity:0}
+  12%{opacity:.95}
+  70%{transform:translateY(-240px) scale(.32); opacity:.85}
+  100%{transform:translateY(-292px) scale(.08); opacity:0}
+}
+.hut{filter:drop-shadow(0 0 20px rgba(247,196,105,.32)); animation:flick 6s ease-in-out infinite}
+.hut.h2{animation-delay:-2.2s; filter:drop-shadow(0 0 24px rgba(247,196,105,.4))}
+.hut.h3{animation-delay:-4.1s}
+@keyframes flick{0%,100%{opacity:1} 50%{opacity:.82}}
+.glowline{animation:glowline 7s ease-in-out infinite alternate}
+@keyframes glowline{from{opacity:.25} to{opacity:.75}}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed; top:16px; left:50%; z-index:50;
+  display:flex; align-items:center; gap:2px; padding:7px 9px 7px 16px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.1);
+  background:rgba(9,11,22,.74); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 14px 40px -16px rgba(0,0,0,.85);
+  transform:translate(-50%,-160%); transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  white-space:nowrap;
+}
+.nav.show{transform:translate(-50%,0)}
+.nav .brand{
+  display:flex; align-items:center; gap:9px; text-decoration:none;
+  font-family:var(--serif); font-weight:700; font-size:15px; letter-spacing:.06em; color:var(--gold2);
+  padding-right:12px; margin-right:4px; border-right:1px solid rgba(255,255,255,.1);
+}
+.nav .brand i{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px 2px rgba(232,180,90,.7)}
+.nav a.nlink{
+  text-decoration:none; font-size:13px; letter-spacing:.08em; color:rgba(243,239,230,.7);
+  padding:8px 13px; border-radius:999px; transition:color .3s, background .3s;
+}
+.nav a.nlink:hover{color:#fff; background:rgba(232,180,90,.14)}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.wrap{max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,48px)}
+section.block{padding:clamp(84px,11vw,150px) 0; position:relative}
+.sec-head{max-width:840px; margin-bottom:clamp(38px,5.5vw,68px)}
+.sec-title{
+  font-family:var(--serif); font-weight:700; font-size:clamp(30px,4.2vw,52px);
+  line-height:1.28; letter-spacing:.02em; margin:0 0 20px; color:#f8f3e8;
+}
+.sec-lead{margin:0; font-size:clamp(15px,1.2vw,17px); line-height:1.95; color:var(--muted); max-width:62ch}
+
+.rv{opacity:0; transform:translateY(28px); transition:opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+.rv.in{opacity:1; transform:none}
+
+/* data */
+.stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,1.4vw,18px)}
+.stat{
+  position:relative; padding:clamp(22px,2.4vw,32px) clamp(18px,2vw,28px);
+  border-radius:20px; border:1px solid var(--line); overflow:hidden;
+  background:linear-gradient(165deg, rgba(255,255,255,.055), rgba(255,255,255,.012) 62%);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), border-color .45s, box-shadow .45s;
+}
+.stat::after{
+  content:""; position:absolute; right:-44px; top:-44px; width:130px; height:130px; border-radius:50%;
+  background:radial-gradient(circle, rgba(232,180,90,.2), rgba(232,180,90,0) 70%); opacity:.65;
+  transition:opacity .45s, transform .45s;
+}
+.stat:hover{transform:translateY(-4px); border-color:rgba(232,180,90,.4); box-shadow:0 26px 50px -26px rgba(0,0,0,.85)}
+.stat:hover::after{opacity:1; transform:scale(1.2)}
+.stat b{
+  display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;
+  font-family:Georgia,"Times New Roman",var(--serif); font-weight:700;
+  font-size:clamp(34px,3.5vw,50px); line-height:1; color:var(--gold2); letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.stat b small{font-family:var(--sans); font-size:13.5px; font-weight:500; color:rgba(243,239,230,.6); letter-spacing:.06em}
+.stat p{margin:14px 0 0; font-size:13.5px; letter-spacing:.04em; color:var(--muted); line-height:1.6}
+
+/* dossier */
+.dossier-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,1.4vw,18px)}
+.dcard{
+  padding:clamp(24px,2.4vw,34px); border-radius:20px; border:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+  transition:border-color .4s, transform .4s, background .4s;
+}
+.dcard:hover{border-color:rgba(232,180,90,.36); transform:translateY(-4px); background:rgba(232,180,90,.045)}
+.dcard .ico{
+  width:44px; height:44px; border-radius:13px; display:grid; place-items:center;
+  color:var(--gold2); background:rgba(232,180,90,.1); border:1px solid rgba(232,180,90,.22);
+  margin-bottom:20px;
+}
+.dcard .ico svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.dcard h3{font-family:var(--serif); font-weight:700; font-size:21px; letter-spacing:.05em; margin:0 0 12px; color:#f8f3e8}
+.dcard p{margin:0; font-size:14.5px; line-height:1.9; color:var(--muted)}
+
+/* ticker */
+.ticker{
+  overflow:hidden; padding:clamp(18px,2.4vw,30px) 0;
+  border-top:1px solid rgba(232,180,90,.16); border-bottom:1px solid rgba(232,180,90,.16);
+  background:rgba(255,255,255,.015);
+}
+.ticker-track{display:flex; width:max-content; animation:marquee 52s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tk-group{display:flex; flex:none}
+.tk-group span{
+  font-family:var(--serif); font-weight:700; font-size:clamp(26px,3.6vw,46px); line-height:1.25;
+  letter-spacing:.08em; white-space:nowrap; color:transparent;
+  -webkit-text-stroke:1px rgba(232,180,90,.6); padding-right:.55em;
+}
+.tk-group span i{font-style:normal; -webkit-text-stroke:0; color:var(--gold); margin-left:.55em; opacity:.85; font-size:.62em; vertical-align:middle}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* timeline */
+.tl{position:relative; max-width:840px; margin:0 auto; padding-left:38px}
+.tl::before{
+  content:""; position:absolute; left:9px; top:8px; bottom:8px; width:1px;
+  background:linear-gradient(180deg, rgba(232,180,90,0) 0%, rgba(232,180,90,.55) 7%, rgba(232,180,90,.55) 93%, rgba(232,180,90,0) 100%);
+}
+.tl-item{position:relative; padding-bottom:clamp(26px,3vw,40px)}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:""; position:absolute; left:-33px; top:6px; width:11px; height:11px; border-radius:50%;
+  background:var(--bg); border:1.5px solid var(--gold);
+  box-shadow:0 0 0 4px rgba(232,180,90,.13), 0 0 14px rgba(232,180,90,.55);
+}
+.tl-item .yr{display:block; margin-bottom:8px; font:600 13px/1 var(--mono); letter-spacing:.18em; color:var(--gold2)}
+.tl-item h3{font-family:var(--serif); font-weight:700; font-size:clamp(19px,1.8vw,24px); letter-spacing:.04em; margin:0 0 6px; color:#f8f3e8}
+.tl-item p{margin:0; font-size:14.5px; line-height:1.85; color:var(--muted)}
+
+/* travel */
+.travel-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(12px,1.4vw,18px)}
+.tcard{
+  position:relative; overflow:hidden; padding:clamp(24px,2.6vw,36px); border-radius:20px;
+  border:1px solid var(--line); background:linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+  transition:border-color .4s, transform .4s, box-shadow .4s;
+}
+.tcard:hover{border-color:rgba(232,180,90,.36); transform:translateY(-4px); box-shadow:0 26px 50px -28px rgba(0,0,0,.85)}
+.tcard .tag{
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:16px;
+  font:600 11.5px/1 var(--mono); letter-spacing:.26em; color:var(--gold);
+}
+.tcard .tag::before{content:""; width:22px; height:1px; background:var(--gold); opacity:.75}
+.tcard h3{font-family:var(--serif); font-weight:700; font-size:clamp(21px,2vw,26px); letter-spacing:.04em; margin:0 0 12px; color:#f8f3e8}
+.tcard p{margin:0; font-size:14.5px; line-height:1.9; color:var(--muted)}
+
+/* quote */
+.quote{padding:clamp(90px,12vw,170px) 0; text-align:center; background:radial-gradient(58% 80% at 50% 50%, rgba(232,180,90,.085), rgba(0,0,0,0) 70%)}
+.quote blockquote{margin:0 auto; max-width:940px; padding:0 clamp(20px,5vw,48px); font-family:var(--serif); font-weight:700; font-size:clamp(25px,3.5vw,45px); line-height:1.6; letter-spacing:.03em; color:#f8f3e8}
+.quote blockquote em{font-style:normal; background:linear-gradient(180deg,#fff3d8,#f1c87e 55%,#d79a41); -webkit-background-clip:text; background-clip:text; color:transparent}
+.quote cite{display:block; margin-top:30px; font-style:normal; font-size:13.5px; letter-spacing:.14em; color:var(--muted); padding:0 20px}
+
+/* footer */
+footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
+.foot-top{display:flex; justify-content:space-between; align-items:flex-start; gap:32px; flex-wrap:wrap; margin-bottom:34px}
+.foot-brand{font-family:var(--serif); font-weight:700; font-size:26px; letter-spacing:.06em; color:var(--gold2)}
+.foot-brand small{display:block; margin-top:10px; font:400 11px/1.6 var(--mono); letter-spacing:.3em; color:var(--muted)}
+.disclaimer{max-width:720px; margin:0; padding-left:18px; border-left:2px solid rgba(232,180,90,.5); font-size:13px; line-height:2; color:rgba(243,239,230,.52)}
+.foot-bottom{
+  margin-top:32px; padding-top:22px; border-top:1px solid rgba(255,255,255,.06);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  font:400 11.5px/1.7 var(--mono); letter-spacing:.1em; color:rgba(243,239,230,.4);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .dossier-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .dossier-grid,.travel-grid{grid-template-columns:1fr}
+  .scene-copy{padding:88px 22px 118px; justify-content:flex-end}
+  .scene-copy.right{align-items:flex-start}
+  .scene-copy.center{justify-content:center; padding-bottom:130px}
+  .scrim.left,.scrim.right{
+    background:linear-gradient(0deg, rgba(4,6,14,.95) 0%, rgba(4,6,14,.82) 40%, rgba(4,6,14,.28) 72%, rgba(4,6,14,.05) 92%);
+  }
+  .scene .lead{font-size:14.5px; line-height:1.85}
+  .mini-stats{gap:22px}
+  .nav .nlink.hide-m{display:none}
+  .scene-name{display:none}
+  .film-top{letter-spacing:.16em}
+}
+@media (max-width:520px){
+  .stat-grid{grid-template-columns:repeat(2,1fr); gap:10px}
+  .stat{padding:18px 15px; border-radius:16px}
+  .stat b{font-size:29px}
+  .stat p{font-size:12.5px}
+  .ui-row{gap:8px}
+  .ib.sound span{display:none}
+  .ib.sound{padding:0 11px}
+  .time{margin-left:0}
+  .chips span{font-size:11px; padding:7px 10px}
+  .mega{font-size:clamp(96px,26vw,150px)}
+  .title-en{font-size:10px; letter-spacing:.2em}
+  .finale-line{font-size:21px; letter-spacing:.02em}
+  .finale-note{font-size:12.5px; letter-spacing:.08em}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain,.ticker-track,.mist,.flow,.streak,.hut,.orbit .orb-spin,.dawn{animation:none !important}
+  html{scroll-behavior:auto}
+  .scene.is-active .art{transform:scale(1.02); transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     FILM  （8 个镜头，自动播放）
+     ============================================================ -->
+<section class="film playing" id="film" aria-label="宇宙中心麻旺镇 短片">
+
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- ── 0 · 序 ─────────────────────────────────────────── -->
+  <article class="scene scene-space is-active" data-name="序 · 宇宙很大">
+    <div class="scrim soft"></div>
+    <div class="scene-copy center">
+      <p class="kicker" data-r style="--i:0">序 · Prologue</p>
+      <h1 class="opener" data-r style="--i:1">宇宙很大。</h1>
+      <p class="opener-sub" data-r style="--i:2">大到 930 亿光年，<br>也装不下一个镇子的传说。</p>
+      <p class="opener-note" data-r style="--i:3">下面这个故事，发生在北纬 28.9°、东经 108.96°</p>
+    </div>
+  </article>
+
+  <!-- ── 1 · 坐标 / 标题 ─────────────────────────────────── -->
+  <article class="scene scene-space" data-name="01 · 坐标">
+    <div class="scrim soft"></div>
+    <div class="hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="scene-copy center">
+      <p class="kicker" data-r style="--i:0">01 · 坐标</p>
+      <div class="title-wrap">
+        <div class="orbit o1" aria-hidden="true"><div class="orb-spin"><b class="planet"></b></div></div>
+        <div class="orbit o2" aria-hidden="true"><div class="orb-spin rev"><b class="planet p2"></b></div></div>
+        <h1 class="mega" data-r style="--i:1">麻旺</h1>
+      </div>
+      <p class="title-en" data-r style="--i:2">MAWANG TOWN · <em>CENTER OF THE UNIVERSE</em></p>
+      <p class="lead" data-r style="--i:3">重庆市酉阳土家族苗族自治县东部 · 武陵山腹地。一个被网友悄悄加冕的地方。</p>
+      <div class="chips" data-r style="--i:4">
+        <span>北纬 28.9°</span><span>东经 108.96°</span><span>海拔 344–750 m</span><span>渝 H</span><span>别问，问就是宇宙中心</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 2 · 大地 ────────────────────────────────────────── -->
+  <article class="scene" data-name="02 · 大地">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#080d1f"/><stop offset=".5" stop-color="#13203c"/><stop offset="1" stop-color="#2c3145"/>
+          </linearGradient>
+          <radialGradient id="moon2" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff5de"/><stop offset=".68" stop-color="#f3c97b"/><stop offset="1" stop-color="#d99a45"/>
+          </radialGradient>
+          <radialGradient id="glow2" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f6c878" stop-opacity=".55"/><stop offset=".55" stop-color="#f6c878" stop-opacity=".16"/><stop offset="1" stop-color="#f6c878" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="far2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3d64"/><stop offset="1" stop-color="#101a30"/></linearGradient>
+          <linearGradient id="mid2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#172643"/><stop offset="1" stop-color="#0a1122"/></linearGradient>
+          <linearGradient id="near2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1120"/><stop offset="1" stop-color="#04060d"/></linearGradient>
+          <filter id="blur2" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="24"/></filter>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky2)"/>
+        <g fill="#dfe7ff">
+          <circle cx="180" cy="120" r="1.6" opacity=".7"/><circle cx="340" cy="210" r="1.1" opacity=".5"/>
+          <circle cx="520" cy="90" r="1.4" opacity=".6"/><circle cx="700" cy="170" r="1" opacity=".5"/>
+          <circle cx="840" cy="80" r="1.8" opacity=".7"/><circle cx="960" cy="190" r="1" opacity=".45"/>
+          <circle cx="1240" cy="110" r="1.5" opacity=".6"/><circle cx="1360" cy="240" r="1.1" opacity=".5"/>
+          <circle cx="120" cy="330" r="1" opacity=".4"/><circle cx="600" cy="300" r="1.2" opacity=".45"/>
+        </g>
+        <circle cx="1050" cy="268" r="210" fill="url(#glow2)"/>
+        <circle cx="1050" cy="268" r="76" fill="url(#moon2)"/>
+        <path d="M0 560 C 120 520 220 470 340 500 C 460 530 520 470 640 470 C 760 470 820 520 940 505 C 1060 490 1150 430 1260 470 C 1340 498 1400 520 1440 515 L1440 900 L0 900 Z" fill="url(#far2)" opacity=".88"/>
+        <path d="M0 640 C 100 610 180 560 300 590 C 420 620 470 580 600 600 C 720 618 800 660 920 640 C 1040 620 1120 560 1240 600 C 1330 630 1390 650 1440 640 L1440 900 L0 900 Z" fill="url(#mid2)"/>
+        <path d="M0 740 C 140 700 260 720 380 700 C 520 676 620 720 760 730 C 900 740 1010 690 1150 710 C 1270 727 1370 760 1440 750 L1440 900 L0 900 Z" fill="url(#near2)"/>
+        <path d="M0 740 C 140 700 260 720 380 700 C 520 676 620 720 760 730 C 900 740 1010 690 1150 710 C 1270 727 1370 760 1440 750" fill="none" stroke="#e8b45a" stroke-opacity=".45" stroke-width="1.6"/>
+        <g class="mist" filter="url(#blur2)" opacity=".42">
+          <ellipse cx="420" cy="626" rx="380" ry="24" fill="#a7b9e6"/>
+          <ellipse cx="1060" cy="676" rx="430" ry="22" fill="#a7b9e6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scrim left"></div>
+    <div class="scene-copy left">
+      <p class="kicker" data-r style="--i:0">02 · 大地</p>
+      <h2 data-r style="--i:1">262.86 平方公里，<br>一块被群山捧着的坝子</h2>
+      <p class="lead" data-r style="--i:2">麻旺镇地处龙麻大坝，地势平坦；东面是海拔 400–600 米的丘陵，西面是 800–1000 米的分水岭。最高峰胡家坨 750 米，最低点麻旺河 344 米——406 米的高差，刚好装得下一整个镇子的四季。</p>
+      <div class="mini-stats" data-r style="--i:3">
+        <div><b>262.86</b><span>km² · 镇域面积</span></div>
+        <div><b>750</b><span>m · 最高峰胡家坨</span></div>
+        <div><b>344</b><span>m · 最低点麻旺河</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 3 · 米粮川 ──────────────────────────────────────── -->
+  <article class="scene" data-name="03 · 米粮川">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a1124"/><stop offset=".48" stop-color="#232a3f"/><stop offset=".72" stop-color="#5b4630"/><stop offset="1" stop-color="#7a5a33"/>
+          </linearGradient>
+          <radialGradient id="sun3" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff2d0"/><stop offset=".6" stop-color="#f7c873"/><stop offset="1" stop-color="#e39a45"/>
+          </radialGradient>
+          <radialGradient id="sunglow3" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f9c97c" stop-opacity=".6"/><stop offset=".5" stop-color="#f9c97c" stop-opacity=".18"/><stop offset="1" stop-color="#f9c97c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky3)"/>
+        <g fill="#dfe7ff" opacity=".7">
+          <circle cx="160" cy="90" r="1.4"/><circle cx="420" cy="60" r="1.1"/><circle cx="880" cy="110" r="1.5"/>
+          <circle cx="1180" cy="70" r="1.2"/><circle cx="1330" cy="180" r="1"/><circle cx="700" cy="150" r="1"/>
+        </g>
+        <circle cx="430" cy="330" r="270" fill="url(#sunglow3)"/>
+        <circle cx="430" cy="330" r="86" fill="url(#sun3)"/>
+        <path d="M0 470 C 160 430 300 450 430 470 C 560 490 660 440 800 448 C 940 456 1040 500 1180 478 C 1300 460 1380 470 1440 462 L1440 900 L0 900 Z" fill="#111b2e"/>
+        <path id="f1" d="M0 512 C 240 482 420 530 720 510 C 980 494 1180 530 1440 506 L1440 900 L0 900 Z" fill="#15453a"/>
+        <use href="#f1" fill="none" stroke="#e8b45a" stroke-opacity=".4" stroke-width="2" class="glowline"/>
+        <path id="f2" d="M0 580 C 260 558 480 600 760 580 C 1020 562 1220 600 1440 576 L1440 900 L0 900 Z" fill="#10503f"/>
+        <use href="#f2" fill="none" stroke="#f6d48b" stroke-opacity=".32" stroke-width="1.6"/>
+        <path id="f3" d="M0 662 C 300 636 520 682 800 660 C 1060 640 1240 682 1440 658 L1440 900 L0 900 Z" fill="#0c5c45"/>
+        <use href="#f3" fill="none" stroke="#f6d48b" stroke-opacity=".28" stroke-width="1.6"/>
+        <path d="M0 752 C 280 726 560 768 840 744 C 1100 722 1280 764 1440 742 L1440 900 L0 900 Z" fill="#0a4a3a"/>
+        <path d="M0 836 C 320 814 620 850 900 830 C 1140 812 1300 846 1440 826 L1440 900 L0 900 Z" fill="#073a30"/>
+        <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.4">
+          <path d="M60 610 C 300 592 520 628 760 612"/><path d="M620 606 C 860 592 1080 620 1380 604"/>
+          <path d="M120 700 C 360 680 560 716 820 700"/><path d="M700 694 C 940 680 1140 710 1400 694"/>
+          <path d="M40 790 C 300 770 560 804 860 786"/><path d="M760 780 C 980 768 1200 794 1420 780"/>
+        </g>
+        <ellipse cx="700" cy="640" rx="520" ry="70" fill="#f9d27e" opacity=".07"/>
+      </svg>
+    </div>
+    <div class="scrim right"></div>
+    <div class="scene-copy right">
+      <p class="kicker" data-r style="--i:0">03 · 米粮川</p>
+      <h2 data-r style="--i:1">渝东南的米粮川，<br>宇宙中心的第一生产力</h2>
+      <p class="lead" data-r style="--i:2">平坝种水稻，丘陵种玉米、高粱和小麦；经济作物有草烟与青蒿——没错，就是提取青蒿素的那种青蒿。经果林以青花椒为主，柑橘、核桃、梨也各有各的地盘。</p>
+      <div class="chips" data-r style="--i:3">
+        <span>水稻</span><span>玉米</span><span>油菜</span><span>青花椒</span><span>青蒿</span><span>草烟</span><span>柑橘</span><span>核桃</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 4 · 水系 ────────────────────────────────────────── -->
+  <article class="scene" data-name="04 · 水系">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#071021"/><stop offset=".55" stop-color="#0f2740"/><stop offset="1" stop-color="#173a57"/>
+          </linearGradient>
+          <linearGradient id="riv4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9ad8ff"/><stop offset=".45" stop-color="#4f9fe0"/><stop offset="1" stop-color="#174b85"/>
+          </linearGradient>
+          <linearGradient id="hl4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0c1c30"/><stop offset="1" stop-color="#050a15"/>
+          </linearGradient>
+          <linearGradient id="hr4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0e2138"/><stop offset="1" stop-color="#060c18"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky4)"/>
+        <g fill="#dfe7ff">
+          <circle cx="200" cy="110" r="1.5" opacity=".7"/><circle cx="460" cy="70" r="1.1" opacity=".5"/>
+          <circle cx="720" cy="140" r="1.3" opacity=".6"/><circle cx="980" cy="80" r="1.6" opacity=".65"/>
+          <circle cx="1220" cy="150" r="1.1" opacity=".5"/><circle cx="1350" cy="70" r="1.2" opacity=".5"/>
+        </g>
+        <circle cx="720" cy="300" r="240" fill="#8fc7f0" opacity=".08"/>
+        <path d="M0 430 C 180 380 330 430 480 474 C 580 504 660 530 712 570 L 660 900 L0 900 Z" fill="url(#hl4)"/>
+        <path d="M1440 408 C 1270 380 1110 432 968 486 C 868 522 792 546 756 588 L 830 900 L1440 900 Z" fill="url(#hr4)"/>
+        <path d="M0 430 C 180 380 330 430 480 474 C 580 504 660 530 712 570" fill="none" stroke="#7fb6e8" stroke-opacity=".3" stroke-width="1.6"/>
+        <path d="M1440 408 C 1270 380 1110 432 968 486 C 868 522 792 546 756 588" fill="none" stroke="#7fb6e8" stroke-opacity=".3" stroke-width="1.6"/>
+        <path d="M700 520 C 760 578 636 640 698 702 C 760 764 650 822 588 900 L 916 900 C 848 822 786 762 826 700 C 866 640 764 580 762 522 Z" fill="url(#riv4)" opacity=".95"/>
+        <path class="flow" d="M726 548 C 756 590 690 648 730 704 C 770 762 700 826 668 890" fill="none" stroke="#e8f7ff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+        <path class="flow f2" d="M742 560 C 766 600 720 652 762 712 C 800 768 760 830 744 890" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+        <path class="flow f3" d="M708 566 C 726 606 668 660 690 720 C 712 778 636 838 604 892" fill="none" stroke="#bfe6ff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="#f6d48b" opacity=".55">
+          <circle cx="668" cy="690" r="2"/><circle cx="742" cy="760" r="1.6"/><circle cx="700" cy="820" r="2.2"/><circle cx="790" cy="860" r="1.5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scrim left"></div>
+    <div class="scene-copy left">
+      <p class="kicker" data-r style="--i:0">04 · 水系</p>
+      <h2 data-r style="--i:1">麻旺河，<br>一条有野心的河</h2>
+      <p class="lead" data-r style="--i:2">它穿镇而过，境内只有 8.1 公里，却一路奔向龙潭河、汇入洞庭湖——没错，麻旺属于洞庭湖水系。全镇“四河四库”加上东西干渠，把水安排得明明白白。</p>
+      <div class="mini-stats" data-r style="--i:3">
+        <div><b>8.1</b><span>km · 境内河长</span></div>
+        <div><b>4+4</b><span>四河 · 四库</span></div>
+        <div><b>洞庭湖</b><span>所属水系</span></div>
+      </div>
+      <p class="opener-note" data-r style="--i:4;margin-top:26px">你在这里泼的一瓢水，理论上会流进洞庭湖。</p>
+    </div>
+  </article>
+
+  <!-- ── 5 · 枢纽 ────────────────────────────────────────── -->
+  <article class="scene" data-name="05 · 枢纽">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#060a17"/><stop offset=".55" stop-color="#101b31"/><stop offset="1" stop-color="#1d2740"/>
+          </linearGradient>
+          <radialGradient id="vg5" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd98f" stop-opacity=".85"/><stop offset=".25" stop-color="#f0a95a" stop-opacity=".35"/><stop offset="1" stop-color="#f0a95a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="st5" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#fff6dd" stop-opacity="0"/><stop offset=".7" stop-color="#ffe9b8" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky5)"/>
+        <g fill="#dfe7ff" opacity=".65">
+          <circle cx="180" cy="100" r="1.4"/><circle cx="420" cy="180" r="1"/><circle cx="1020" cy="90" r="1.5"/>
+          <circle cx="1240" cy="170" r="1.1"/><circle cx="1320" cy="80" r="1.2"/><circle cx="760" cy="110" r="1"/>
+        </g>
+        <circle cx="720" cy="590" r="330" fill="url(#vg5)"/>
+        <!-- distant town -->
+        <g fill="#f7c469" opacity=".75">
+          <rect x="500" y="576" width="5" height="4"/><rect x="530" y="570" width="4" height="6"/><rect x="566" y="578" width="6" height="4"/>
+          <rect x="610" y="572" width="4" height="5"/><rect x="840" y="574" width="5" height="5"/><rect x="880" y="568" width="4" height="6"/>
+          <rect x="912" y="578" width="6" height="4"/><rect x="952" y="572" width="4" height="5"/><rect x="650" y="582" width="3" height="3"/><rect x="790" y="582" width="3" height="3"/>
+        </g>
+        <line x1="0" y1="590" x2="1440" y2="590" stroke="#7f95bd" stroke-opacity=".35" stroke-width="1.2"/>
+        <!-- sleepers -->
+        <g stroke="#7f95bd" stroke-opacity=".34" stroke-linecap="round">
+          <line x1="702" y1="594" x2="738" y2="594" stroke-width="2"/>
+          <line x1="693" y1="604" x2="747" y2="604" stroke-width="2.4"/>
+          <line x1="673" y1="626" x2="767" y2="626" stroke-width="3"/>
+          <line x1="643" y1="658" x2="797" y2="658" stroke-width="3.6"/>
+          <line x1="604" y1="700" x2="836" y2="700" stroke-width="4.4"/>
+          <line x1="561" y1="748" x2="879" y2="748" stroke-width="5.2"/>
+          <line x1="510" y1="803" x2="930" y2="803" stroke-width="6.2"/>
+          <line x1="462" y1="854" x2="978" y2="854" stroke-width="7.2"/>
+          <line x1="420" y1="900" x2="1020" y2="900" stroke-width="8.4"/>
+        </g>
+        <!-- rails -->
+        <line x1="720" y1="590" x2="420" y2="900" stroke="#b9cbea" stroke-opacity=".7" stroke-width="4"/>
+        <line x1="720" y1="590" x2="1020" y2="900" stroke="#b9cbea" stroke-opacity=".7" stroke-width="4"/>
+        <line x1="720" y1="590" x2="420" y2="900" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.2"/>
+        <line x1="720" y1="590" x2="1020" y2="900" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.2"/>
+        <!-- headlight -->
+        <circle cx="720" cy="590" r="7" fill="#fff8e4"/>
+        <circle cx="720" cy="590" r="18" fill="#ffe9b8" opacity=".35"/>
+        <!-- streak -->
+        <g class="streak">
+          <rect x="714" y="846" width="12" height="120" rx="6" fill="url(#st5)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scrim right"></div>
+    <div class="scene-copy right">
+      <p class="kicker" data-r style="--i:0">05 · 枢纽</p>
+      <h2 data-r style="--i:1">武陵山里的<br>十字路口</h2>
+      <p class="lead" data-r style="--i:2">渝怀铁路纵贯大坝，麻旺站就设在这里；渤桂二级公路从镇中心穿过，出省直通湖南龙山、湖北来凤；X875（原 319 线）贯穿大坝南北，把县城、坝子和村子串成一条线。</p>
+      <div class="chips" data-r style="--i:3">
+        <span>渝怀铁路 · 麻旺站</span><span>渤桂二级公路</span><span>X875（原 319 线）</span><span>县城 45 km</span><span>高速出口约 15 km</span><span>黔江机场约 80 km</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 6 · 人间 ────────────────────────────────────────── -->
+  <article class="scene" data-name="06 · 人间">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#080818"/><stop offset=".5" stop-color="#1a1430"/><stop offset="1" stop-color="#3a2438"/>
+          </linearGradient>
+          <radialGradient id="warm6" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f7b46a" stop-opacity=".5"/><stop offset=".5" stop-color="#f7b46a" stop-opacity=".16"/><stop offset="1" stop-color="#f7b46a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hill6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120f22"/><stop offset="1" stop-color="#05050c"/></linearGradient>
+          <symbol id="hut" viewBox="0 0 200 170">
+            <path d="M4 58 Q 34 56 54 40 L100 12 L146 40 Q 166 56 196 58 L186 68 L14 68 Z" fill="#05060f"/>
+            <path d="M54 40 L100 12 L146 40" fill="none" stroke="#e8b45a" stroke-opacity=".38" stroke-width="1.6"/>
+            <rect x="36" y="68" width="128" height="50" fill="#05060f"/>
+            <rect x="54" y="80" width="22" height="22" rx="2" fill="#f7c469"/>
+            <rect x="89" y="80" width="22" height="22" rx="2" fill="#ffd98a"/>
+            <rect x="124" y="80" width="22" height="22" rx="2" fill="#f7c469"/>
+            <rect x="42" y="118" width="6" height="46" fill="#05060f"/>
+            <rect x="94" y="118" width="6" height="46" fill="#05060f"/>
+            <rect x="152" y="118" width="6" height="46" fill="#05060f"/>
+            <rect x="34" y="126" width="132" height="5" fill="#05060f"/>
+            <path d="M42 164 L152 126 M152 164 L42 126" stroke="#05060f" stroke-width="4" fill="none"/>
+          </symbol>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky6)"/>
+        <g fill="#e6e9ff" opacity=".7">
+          <circle cx="160" cy="100" r="1.5"/><circle cx="360" cy="60" r="1.1"/><circle cx="620" cy="130" r="1.3"/>
+          <circle cx="900" cy="70" r="1.6"/><circle cx="1140" cy="130" r="1.1"/><circle cx="1340" cy="80" r="1.4"/>
+          <circle cx="480" cy="200" r="1"/><circle cx="1260" cy="220" r="1"/>
+        </g>
+        <circle cx="470" cy="300" r="150" fill="#f6e2c0" opacity=".07"/>
+        <circle cx="470" cy="300" r="58" fill="#f6e2c0" opacity=".16"/>
+        <ellipse cx="920" cy="600" rx="620" ry="230" fill="url(#warm6)"/>
+        <path d="M0 650 C 240 610 420 646 720 628 C 980 612 1200 648 1440 618 L1440 900 L0 900 Z" fill="url(#hill6)"/>
+        <use href="#hut" x="640" y="430" width="300" height="255" class="hut"/>
+        <use href="#hut" x="930" y="380" width="380" height="323" class="hut h2"/>
+        <use href="#hut" x="1230" y="470" width="260" height="221" class="hut h3"/>
+        <use href="#hut" x="280" y="560" width="200" height="170" class="hut h3"/>
+        <g fill="#f7c469" opacity=".5">
+          <circle cx="770" cy="560" r="3"/><circle cx="1080" cy="520" r="3.4"/><circle cx="1330" cy="580" r="2.6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scrim left"></div>
+    <div class="scene-copy left">
+      <p class="kicker" data-r style="--i:0">06 · 人间</p>
+      <h2 data-r style="--i:1">五万六千人的<br>烟火气</h2>
+      <p class="lead" data-r style="--i:2">15 个行政村、133 个村民小组。土家族、苗族人口占 95.3%——吊脚楼、古朝门、田氏寨子，还有赶场天挤不动的麻旺场。</p>
+      <div class="chips" data-r style="--i:3">
+        <span>袁家湾田氏寨子</span><span>天生桥</span><span>自生石步</span><span>古朝门</span><span>龙潭水库</span><span>红石岩</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 7 · 终章 ────────────────────────────────────────── -->
+  <article class="scene scene-space" data-name="终章 · 宇宙很小">
+    <div class="dawn" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true">
+      <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <path d="M0 210 C 180 170 320 200 480 186 C 640 172 760 210 900 196 C 1060 180 1220 150 1440 190 L1440 300 L0 300 Z" fill="#05060d"/>
+        <path d="M0 210 C 180 170 320 200 480 186 C 640 172 760 210 900 196 C 1060 180 1220 150 1440 190" fill="none" stroke="#e8b45a" stroke-opacity=".4" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <div class="hud" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="scrim soft"></div>
+    <div class="scene-copy center">
+      <p class="kicker" data-r style="--i:0">终章 · Epilogue</p>
+      <h2 data-r style="--i:1">宇宙很大，麻旺很近。</h2>
+      <p class="finale-line" data-r style="--i:2">这里不是宇宙的中心——<br><em>但在这里，你就是宇宙的中心。</em></p>
+      <p class="finale-note" data-r style="--i:3">宇宙中心 · 麻旺镇<br>一个不太正经的标题，一份认真的介绍</p>
+      <div class="finale-actions" data-r style="--i:4">
+        <button class="btn gold" type="button" data-replay>↻ 重播影片</button>
+        <a class="btn ghost" href="#data">继续看资料卡 ↓</a>
+      </div>
+    </div>
+  </article>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="film-top" aria-hidden="true">
+    <div class="ft-brand"><i></i>宇宙中心 · 麻旺镇 <span style="opacity:.45">/ MAWANG</span></div>
+    <div class="ft-counter"><span id="counterNow">01</span> / 08</div>
+  </div>
+
+  <div class="film-ui">
+    <div class="segs" id="segs" role="tablist" aria-label="镜头进度">
+      <button class="seg" type="button" title="序 · 宇宙很大"><i></i></button>
+      <button class="seg" type="button" title="01 · 坐标"><i></i></button>
+      <button class="seg" type="button" title="02 · 大地"><i></i></button>
+      <button class="seg" type="button" title="03 · 米粮川"><i></i></button>
+      <button class="seg" type="button" title="04 · 水系"><i></i></button>
+      <button class="seg" type="button" title="05 · 枢纽"><i></i></button>
+      <button class="seg" type="button" title="06 · 人间"><i></i></button>
+      <button class="seg" type="button" title="终章 · 宇宙很小"><i></i></button>
+    </div>
+    <div class="ui-row">
+      <button class="ib" id="btnPlay" type="button" aria-label="暂停">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="ic-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.7A5 5 0 1 0 12 7v3L7.5 6.5 12 3z"/></svg>
+      </button>
+      <button class="ib" id="btnPrev" type="button" aria-label="上一镜头">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2v14H7zM19 5.8v12.4L10.5 12z"/></svg>
+      </button>
+      <button class="ib" id="btnNext" type="button" aria-label="下一镜头">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h2v14h-2zM5 5.8v12.4L13.5 12z"/></svg>
+      </button>
+      <span class="time"><span id="timeNow">00:00</span> / <span id="timeTotal">00:00</span></span>
+      <span class="scene-name" id="sceneName">序 · 宇宙很大</span>
+      <div class="ui-right">
+        <button class="ib sound" id="btnSound" type="button" aria-pressed="false" aria-label="切换环境音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 8.6a4.8 4.8 0 0 1 0 6.8l1.3 1.3a6.6 6.6 0 0 0 0-9.4z"/></svg>
+          <span id="soundLabel">环境音 · 关</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<noscript><style>
+  .scene:first-of-type{opacity:1;visibility:visible}
+  .film-ui,.grain{display:none}
+  .rv{opacity:1!important;transform:none!important}
+  .film{pointer-events:none}
+</style></noscript>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav class="nav" id="nav" aria-label="页面导航">
+  <a class="brand" href="#film"><i></i>宇宙中心 · 麻旺</a>
+  <a class="nlink" href="#data">数据</a>
+  <a class="nlink" href="#dossier">档案</a>
+  <a class="nlink hide-m" href="#timeline">年表</a>
+  <a class="nlink" href="#travel">出发</a>
+</nav>
+
+<main>
+
+  <!-- ============ DATA ============ -->
+  <section class="block" id="data">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker rv">Data · 数据卡</p>
+        <h2 class="sec-title rv" style="--d:.06s">用数字，重新认识宇宙中心</h2>
+        <p class="sec-lead rv" style="--d:.12s">以下数据整理自公开资料，统计口径多为 2011 年与 2018 年。请带着“看个大概”的心态阅读，毕竟宇宙的尺度本来就很难精确。</p>
+      </header>
+      <div class="stat-grid">
+        <div class="stat rv" style="--d:.02s"><b><span data-count="262.86" data-dec="2">262.86</span><small>km²</small></b><p>镇域面积</p></div>
+        <div class="stat rv" style="--d:.08s"><b><span data-count="15" data-dec="0">15</span><small>个</small></b><p>行政村 · 133 个村民小组</p></div>
+        <div class="stat rv" style="--d:.14s"><b><span data-count="5.63" data-dec="2">5.63</span><small>万</small></b><p>户籍人口（2018 年末）</p></div>
+        <div class="stat rv" style="--d:.2s"><b><span data-count="95.3" data-dec="1">95.3</span><small>%</small></b><p>土家族、苗族人口占比（2011 年）</p></div>
+        <div class="stat rv" style="--d:.02s"><b><span data-count="18.9" data-dec="1">18.9</span><small>℃</small></b><p>多年平均气温</p></div>
+        <div class="stat rv" style="--d:.08s"><b><span data-count="1300" data-dec="0">1,300</span><small>mm</small></b><p>年降水量</p></div>
+        <div class="stat rv" style="--d:.14s"><b><span data-count="750" data-dec="0">750</span><small>m</small></b><p>最高峰 · 长兴村胡家坨</p></div>
+        <div class="stat rv" style="--d:.2s"><b><span data-count="8.1" data-dec="1">8.1</span><small>km</small></b><p>麻旺河境内长度</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOSSIER ============ -->
+  <section class="block" id="dossier">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker rv">Dossier · 小镇档案</p>
+        <h2 class="sec-title rv" style="--d:.06s">一份不太严肃、<br>但尽量准确的档案</h2>
+        <p class="sec-lead rv" style="--d:.12s">麻旺镇隶属于重庆市酉阳土家族苗族自治县，镇人民政府驻桂香村。地名因镇政府原驻地麻旺场而得名——所以“麻旺”两个字，本来就是一座场镇的名字。</p>
+      </header>
+      <div class="dossier-grid">
+        <article class="dcard rv" style="--d:.02s">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>位置境域</h3>
+          <p>地处酉阳县东部：东接酉水河镇，南邻龙潭镇，西连桃花源街道，北靠泔溪镇；距酉阳县城 45 千米，位于渝鄂湘黔四省市结合部。</p>
+        </article>
+        <article class="dcard rv" style="--d:.08s">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></div>
+          <h3>地形气候</h3>
+          <p>属亚热带季风气候，四季分明、日照较好，多年平均气温 18.9℃，年降水量 1300 毫米。地处龙麻大坝，地势平坦，属盆地与丘陵山地的结合。</p>
+        </article>
+        <article class="dcard rv" style="--d:.14s">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5ZM12 9c0-3-2-5-5-5 0 3 2 5 5 5ZM12 14c0-3 2-5 5-5 0 3-2 5-5 5ZM12 14c0-3-2-5-5-5 0 3 2 5 5 5Z"/></svg></div>
+          <h3>物产风味</h3>
+          <p>盛产水稻、玉米、小麦、油菜、豆类；经果林以青花椒为主；经济作物有草烟、青蒿；畜牧业以淡水渔业为主。素有“渝东南米粮川”之誉。</p>
+        </article>
+        <article class="dcard rv" style="--d:.02s">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg></div>
+          <h3>建置沿革</h3>
+          <p>民国十七年（1928）置麻旺乡；1958 年成立麻旺公社；1983 年改乡；2001 年 7 月撤乡设镇；2004 年区划调整后辖 15 个行政村。</p>
+        </article>
+        <article class="dcard rv" style="--d:.08s">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.3c2.8.4 5 2.8 5 5.7"/></svg></div>
+          <h3>人文风情</h3>
+          <p>土家族、苗族人口占 95.3%（2011 年），是典型的少数民族聚居镇。有袁家湾田氏寨子、古朝门等人文遗存，赶场天的集镇格外热闹。</p>
+        </article>
+        <article class="dcard rv" style="--d:.14s">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 19 9.5 8l4 6.5L16 11l5 8Z"/><circle cx="17.5" cy="6" r="1.8"/></svg></div>
+          <h3>山水看点</h3>
+          <p>主要景点有红石岩、天生桥、自生石步、古朝门、龙潭水库、袁家湾田氏寨子；再加上麻旺河沿岸的田园与“四河四库”的水利风景。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="tk-group">
+        <span>水稻<i>·</i></span><span>玉米<i>·</i></span><span>小麦<i>·</i></span><span>油菜<i>·</i></span><span>青花椒<i>·</i></span><span>青蒿<i>·</i></span><span>草烟<i>·</i></span><span>柑橘<i>·</i></span><span>核桃<i>·</i></span><span>梨<i>·</i></span><span>淡水鱼<i>·</i></span><span>麻旺河<i>·</i></span><span>龙麻大坝<i>·</i></span><span>吊脚楼<i>·</i></span><span>古朝门<i>·</i></span><span>天生桥<i>·</i></span>
+      </div>
+      <div class="tk-group">
+        <span>水稻<i>·</i></span><span>玉米<i>·</i></span><span>小麦<i>·</i></span><span>油菜<i>·</i></span><span>青花椒<i>·</i></span><span>青蒿<i>·</i></span><span>草烟<i>·</i></span><span>柑橘<i>·</i></span><span>核桃<i>·</i></span><span>梨<i>·</i></span><span>淡水鱼<i>·</i></span><span>麻旺河<i>·</i></span><span>龙麻大坝<i>·</i></span><span>吊脚楼<i>·</i></span><span>古朝门<i>·</i></span><span>天生桥<i>·</i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TIMELINE ============ -->
+  <section class="block" id="timeline">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker rv">Timeline · 年表</p>
+        <h2 class="sec-title rv" style="--d:.06s">从麻旺乡到麻旺镇</h2>
+        <p class="sec-lead rv" style="--d:.12s">九十多年里，这个名字换过几种写法：乡、区、公社、乡、镇。名字在变，坝子没变。</p>
+      </header>
+      <div class="tl">
+        <div class="tl-item rv"><span class="yr">1928</span><h3>置麻旺乡</h3><p>民国十七年，麻旺镇境域为麻旺乡，因驻地麻旺场得名。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">1935</span><h3>隶属二区（龙潭）</h3><p>民国二十四年，麻旺乡划归第二区管辖，区署设在龙潭。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">1955.01</span><h3>设麻旺区</h3><p>以驻地麻旺场命名为麻旺区。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">1958.11</span><h3>成立麻旺公社</h3><p>人民公社化时期，成立麻旺人民公社。1962 年析置吉安公社，1963 年复并入。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">1983</span><h3>改设麻旺乡</h3><p>麻旺公社改为麻旺乡；1984 年车田乡、腴地乡并入。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">2001.07</span><h3>撤乡设镇</h3><p>经重庆市政府批复，麻旺乡撤乡设镇，改称麻旺镇。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">2004.08</span><h3>区划调整</h3><p>划入原后溪镇、涂市乡的 7 个村，全镇辖 15 个村，人口约 4.75 万，面积 263 平方公里。</p></div>
+        <div class="tl-item rv" style="--d:.04s"><span class="yr">2018</span><h3>今天的麻旺</h3><p>户籍人口 56263 人；有工业企业 41 家，营业面积 50 平方米以上的综合商店或超市 45 个。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRAVEL ============ -->
+  <section class="block" id="travel">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker rv">Getting There · 出发</p>
+        <h2 class="sec-title rv" style="--d:.06s">怎么抵达宇宙中心</h2>
+        <p class="sec-lead rv" style="--d:.12s">它不在天边，就在渝鄂湘黔四省市的结合部、武陵山腹地。无论从重庆还是长沙出发，都算不上远。</p>
+      </header>
+      <div class="travel-grid">
+        <article class="tcard rv" style="--d:.02s">
+          <span class="tag">Rail · 铁路</span>
+          <h3>渝怀铁路上的麻旺站</h3>
+          <p>渝怀铁路穿镇而过，设麻旺站；客运的酉阳站位于麻旺坝包家嘴，距集镇约 7 公里。从站台望出去，就是那条南北走向的米粮川。</p>
+        </article>
+        <article class="tcard rv" style="--d:.08s">
+          <span class="tag">Drive · 自驾</span>
+          <h3>高速出口 15 公里</h3>
+          <p>G65 渝湘高速出口距集镇约 15 公里，约 15 分钟可达；X875（原 319 线）纵贯大坝南北，穿过镇中心；X873 连接龙潭。</p>
+        </article>
+        <article class="tcard rv" style="--d:.14s">
+          <span class="tag">Cross · 出省</span>
+          <h3>一脚油门到湘鄂</h3>
+          <p>渤桂二级公路从镇中心穿过，通往湖南龙山、湖北来凤；沿麻白生态旅游线向南，可达秀山与湖南里耶古镇。</p>
+        </article>
+        <article class="tcard rv" style="--d:.2s">
+          <span class="tag">Fly · 航空</span>
+          <h3>距黔江机场约 80 公里</h3>
+          <p>距黔江舟白机场高速里程约 80 公里，驾车 1 小时以内到达；从渝怀线酉阳站到黔江约 80 公里、45 分钟。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUOTE ============ -->
+  <section class="quote">
+    <blockquote class="rv">所谓“宇宙中心”，<br>不过是每一个离乡的人，<br>都把<em>坐标原点</em>设在了这里。</blockquote>
+    <cite class="rv" style="--d:.15s">—— 写给麻旺，也写给每一个被叫作“宇宙中心”的小地方</cite>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand rv">宇宙中心 · 麻旺镇<small>MAWANG TOWN · CENTER OF THE UNIVERSE</small></div>
+      <p class="disclaimer rv" style="--d:.08s">※ “宇宙中心”是网友对家乡的戏称与偏爱，并非地理学结论；麻旺镇是重庆市酉阳土家族苗族自治县下辖的建制镇。本页为民间趣味介绍，非官方发布。<br>资料整理自：百度百科「麻旺镇」词条、博雅地名网《酉阳县麻旺镇概况》、酉阳县人民政府网。人口、经济等数据多为 2011 年、2018 年统计口径，仅供参考。</p>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 宇宙中心 · 麻旺镇</span>
+      <span>一个不太正经的标题 · 一份认真的介绍</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, el){ return (el||document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); };
+  var NOFX = /[?&]nofx=1/.test(window.location.search);
+
+  /* ============================================================
+     1. Starfield
+     ============================================================ */
+  var film = $('#film');
+  var canvas = $('#stars');
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, stars = [], shoot = null, lastShoot = 0;
+
+  function resizeStars(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = film.clientWidth; H = film.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(80, Math.min(380, Math.round(W * H / 3400)));
+    stars = [];
+    for (var i = 0; i < n; i++){
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.pow(Math.random(), 2) * 1.5 + 0.35,
+        base: 0.3 + Math.random() * 0.65,
+        sp: 0.4 + Math.random() * 1.5,
+        ph: Math.random() * 6.283,
+        drift: (Math.random() - 0.5) * 3.2,
+        gold: Math.random() < 0.18
+      });
+    }
+  }
+
+  function drawStars(t, dt){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++){
+      var s = stars[i];
+      s.x += s.drift * dt;
+      if (s.x < -2) s.x = W + 2;
+      if (s.x > W + 2) s.x = -2;
+      var a = s.base * (0.55 + 0.45 * Math.sin(t * s.sp + s.ph));
+      ctx.beginPath();
+      ctx.fillStyle = s.gold ? 'rgba(246,212,139,' + a.toFixed(3) + ')' : 'rgba(226,232,255,' + (a * 0.9).toFixed(3) + ')';
+      ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+      ctx.fill();
+      if (s.r > 1.35){
+        ctx.strokeStyle = 'rgba(255,255,255,' + (a * 0.3).toFixed(3) + ')';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.r * 3.2, s.y); ctx.lineTo(s.x + s.r * 3.2, s.y);
+        ctx.moveTo(s.x, s.y - s.r * 3.2); ctx.lineTo(s.x, s.y + s.r * 3.2);
+        ctx.stroke();
+      }
+    }
+    if (!shoot && t - lastShoot > 4.2 && Math.random() < 0.014){
+      shoot = {
+        x: W * (0.2 + Math.random() * 0.7), y: H * (0.05 + Math.random() * 0.3),
+        vx: -(280 + Math.random() * 240), vy: 150 + Math.random() * 130, life: 1
+      };
+      lastShoot = t;
+    }
+    if (shoot){
+      shoot.x += shoot.vx * dt; shoot.y += shoot.vy * dt; shoot.life -= dt * 0.85;
+      if (shoot.life <= 0){ shoot = null; }
+      else {
+        var L = 0.085;
+        var gx = shoot.x - shoot.vx * L, gy = shoot.y - shoot.vy * L;
+        var g = ctx.createLinearGradient(shoot.x, shoot.y, gx, gy);
+        g.addColorStop(0, 'rgba(255,244,214,' + (0.9 * shoot.life).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(255,244,214,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(gx, gy); ctx.stroke();
+      }
+    }
+  }
+
+  /* ============================================================
+     2. Film engine
+     ============================================================ */
+  var scenes = $$('.scene', film);
+  var durations = [9.5, 12, 11.5, 12.5, 11.5, 12, 12, 11.5];
+  var names = ['序 · 宇宙很大', '01 · 坐标', '02 · 大地', '03 · 米粮川', '04 · 水系', '05 · 枢纽', '06 · 人间', '终章 · 宇宙很小'];
+  var total = durations.reduce(function(a, b){ return a + b; }, 0);
+  var segs = $$('.seg', film);
+  var counterNow = $('#counterNow');
+  var timeNow = $('#timeNow');
+  var timeTotal = $('#timeTotal');
+  var sceneName = $('#sceneName');
+
+  var cur = -1, elapsed = 0, playing = true, ended = false;
+
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function timeBefore(i){
+    var sum = 0;
+    for (var k = 0; k < i; k++) sum += durations[k];
+    return sum;
+  }
+  function updateUI(){
+    film.classList.toggle('playing', playing);
+    film.classList.toggle('ended', ended);
+    if (!playing) film.classList.remove('idle');
+    var btn = $('#btnPlay');
+    btn.setAttribute('aria-label', playing ? '暂停' : (ended ? '重播' : '播放'));
+  }
+  function setScene(i){
+    i = Math.max(0, Math.min(scenes.length - 1, i));
+    cur = i; elapsed = 0; ended = false; playing = true;
+    for (var k = 0; k < scenes.length; k++){
+      var on = (k === i);
+      scenes[k].classList.toggle('is-active', on);
+      scenes[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+    }
+    for (var j = 0; j < segs.length; j++){
+      segs[j].classList.toggle('done', j < i);
+      segs[j].classList.toggle('current', j === i);
+      segs[j].setAttribute('aria-selected', j === i ? 'true' : 'false');
+      segs[j].firstElementChild.style.width = j < i ? '100%' : '0%';
+    }
+    counterNow.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+    sceneName.textContent = names[i];
+    timeNow.textContent = fmt(timeBefore(i));
+    updateUI();
+    wake();
+  }
+  function togglePlay(){
+    if (ended){ setScene(0); return; }
+    playing = !playing;
+    updateUI();
+    wake();
+  }
+  function go(d){
+    if (ended && d > 0) return;
+    setScene(cur + d);
+  }
+
+  /* idle / auto-hide controls */
+  var idleTimer = null;
+  function wake(){
+    film.classList.remove('idle');
+    if (idleTimer) clearTimeout(idleTimer);
+    if (playing){
+      idleTimer = setTimeout(function(){ film.classList.add('idle'); }, 2800);
+    }
+  }
+  film.addEventListener('mousemove', wake);
+  var suppressClick = false, suppressTimer = null;
+  film.addEventListener('touchstart', function(){
+    if (film.classList.contains('idle')){
+      suppressClick = true;
+      clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(function(){ suppressClick = false; }, 500);
+    }
+    wake();
+  }, { passive: true });
+  film.addEventListener('mouseleave', function(){ if (playing) film.classList.add('idle'); });
+
+  /* clicks */
+  film.addEventListener('click', function(e){
+    if (e.target.closest('button, a')) return;
+    if (suppressClick){ suppressClick = false; return; }
+    togglePlay();
+  });
+  $('#btnPlay').addEventListener('click', togglePlay);
+  $('#btnPrev').addEventListener('click', function(){ go(-1); });
+  $('#btnNext').addEventListener('click', function(){ go(1); });
+  segs.forEach(function(seg, k){
+    seg.addEventListener('click', function(){ setScene(k); });
+  });
+  $$('[data-replay]').forEach(function(b){
+    b.addEventListener('click', function(){
+      setScene(0);
+      film.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* keyboard */
+  document.addEventListener('keydown', function(e){
+    if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.code === 'Space' && e.target && e.target.closest && e.target.closest('button, a')) return;
+    var inFilm = window.scrollY < film.offsetHeight - 60;
+    if (!inFilm) return;
+    if (e.code === 'Space'){ e.preventDefault(); togglePlay(); }
+    else if (e.code === 'ArrowRight'){ e.preventDefault(); go(1); }
+    else if (e.code === 'ArrowLeft'){ e.preventDefault(); go(-1); }
+  });
+
+  /* ============================================================
+     3. Ambient sound (WebAudio, off by default)
+     ============================================================ */
+  var audio = null, masterGain = null, soundOn = false;
+  function buildAudio(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    audio = new AC();
+    masterGain = audio.createGain();
+    masterGain.gain.value = 0;
+    masterGain.connect(audio.destination);
+
+    var notes = [[55, 0.5], [110, 0.32], [164.81, 0.16], [220, 0.1], [329.63, 0.05], [440, 0.025]];
+    notes.forEach(function(pair, i){
+      var f = pair[0], g = pair[1];
+      var o = audio.createOscillator();
+      o.type = i < 2 ? 'sine' : 'triangle';
+      o.frequency.value = f;
+      var og = audio.createGain();
+      og.gain.value = g;
+      var lfo = audio.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.04 + i * 0.017;
+      var lg = audio.createGain();
+      lg.gain.value = g * 0.45;
+      lfo.connect(lg); lg.connect(og.gain);
+      o.connect(og); og.connect(masterGain);
+      o.start(); lfo.start();
+    });
+
+    /* soft air noise */
+    var len = Math.floor(audio.sampleRate * 2);
+    var buf = audio.createBuffer(1, len, audio.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var noise = audio.createBufferSource();
+    noise.buffer = buf; noise.loop = true;
+    var nf = audio.createBiquadFilter();
+    nf.type = 'lowpass'; nf.frequency.value = 300; nf.Q.value = 0.5;
+    var ng = audio.createGain();
+    ng.gain.value = 0.045;
+    noise.connect(nf); nf.connect(ng); ng.connect(masterGain);
+    noise.start();
+    return true;
+  }
+  function toggleSound(){
+    if (!audio && !buildAudio()) return;
+    if (audio.state === 'suspended') audio.resume();
+    soundOn = !soundOn;
+    var now = audio.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setTargetAtTime(soundOn ? 0.16 : 0, now, 0.6);
+    var sb = $('#btnSound');
+    sb.classList.toggle('on', soundOn);
+    sb.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    $('#soundLabel').textContent = soundOn ? '环境音 · 开' : '环境音 · 关';
+  }
+  $('#btnSound').addEventListener('click', toggleSound);
+
+  /* ============================================================
+     4. Main loop
+     ============================================================ */
+  var lastFrame = performance.now();
+  function loop(now){
+    var dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    if (dt > 0.1) dt = 0.1;
+    var t = now / 1000;
+
+    drawStars(t, dt);
+
+    if (playing && cur >= 0){
+      elapsed += dt;
+      if (elapsed >= durations[cur]){
+        if (cur < scenes.length - 1){
+          setScene(cur + 1);
+        } else {
+          elapsed = durations[cur];
+          ended = true; playing = false;
+          updateUI();
+        }
+      }
+      var fill = segs[cur] && segs[cur].firstElementChild;
+      if (fill) fill.style.width = Math.min(100, elapsed / durations[cur] * 100).toFixed(2) + '%';
+      timeNow.textContent = fmt(timeBefore(cur) + Math.min(elapsed, durations[cur]));
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ============================================================
+     5. Scroll effects
+     ============================================================ */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv').forEach(function(el){ io.observe(el); });
+
+  function fmtNum(v, dec){
+    if (dec === 0) return Math.round(v).toLocaleString('en-US');
+    return v.toFixed(dec);
+  }
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      cio.unobserve(el);
+      var target = parseFloat(el.getAttribute('data-count'));
+      var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+      var dur = 1500, t0 = performance.now();
+      function step(now){
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtNum(target * e, dec);
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmtNum(target, dec);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.45 });
+  $$('[data-count]').forEach(function(el){
+    el.textContent = fmtNum(0, parseInt(el.getAttribute('data-dec') || '0', 10));
+    if (!NOFX) cio.observe(el);
+  });
+
+  var nav = $('#nav');
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      nav.classList.toggle('show', window.scrollY > film.offsetHeight * 0.72);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  /* ============================================================
+     6. Boot
+     ============================================================ */
+  resizeStars();
+  window.addEventListener('resize', resizeStars);
+  timeTotal.textContent = fmt(total);
+  setScene(0);
+  /* deep link: ?scene=3 jumps to a shot, &pause=1 freezes it */
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var qScene = parseInt(qs.get('scene'), 10);
+    if (!isNaN(qScene)){
+      setScene(qScene);
+      if (qs.get('pause') === '1'){ playing = false; updateUI(); }
+    }
+    if (qs.get('nofx') === '1'){
+      var st = document.createElement('style');
+      st.textContent = '*{transition:none!important;animation:none!important}html{scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}';
+      document.head.appendChild(st);
+      $$('[data-count]').forEach(function(el){
+        el.textContent = fmtNum(parseFloat(el.getAttribute('data-count')), parseInt(el.getAttribute('data-dec') || '0', 10));
+      });
+    }
+    var qjump = qs.get('jump');
+    if (qjump){
+      var jt = document.querySelector(qjump);
+      if (jt) setTimeout(function(){ jt.scrollIntoView({ block: 'start' }); }, 40);
+    }
+    var qonly = qs.get('only');
+    if (qonly){
+      var keep = document.querySelector(qonly);
+      if (keep){
+        $$('body > *').forEach(function(el){ if (!el.contains(keep)) el.style.display = 'none'; });
+        var node = keep;
+        while (node && node !== document.body){
+          var parent = node.parentNode;
+          if (parent && parent.children){
+            Array.prototype.forEach.call(parent.children, function(sib){
+              if (sib !== node && !sib.contains(keep)) sib.style.display = 'none';
+            });
+          }
+          node = parent;
+        }
+      }
+    }
+  } catch (err) {}
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

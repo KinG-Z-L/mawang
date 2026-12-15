@@ -1,0 +1,4 @@
+.workbuddy-ai/
+.shots/
+node_modules/
+*.log
