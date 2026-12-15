@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>宇宙中心 · 麻旺镇 | MAWANG TOWN</title>
-<meta name="description" content="宇宙中心·麻旺镇：一份不太正经但尽量准确的乡镇介绍。电影式短片 + 数据卡 + 小镇档案。">
+<meta name="description" content="宇宙中心·麻旺镇：一份不太正经但尽量准确的乡镇介绍。电影式短片 + 今日实况 + 数据卡 + 小镇档案。">
 <meta name="theme-color" content="#05060d">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:title" content="宇宙中心 · 麻旺镇 | MAWANG TOWN">
-<meta property="og:description" content="一个不太正经的标题，一份认真的介绍：麻旺镇，重庆市酉阳土家族苗族自治县东部的一块坝子。">
+<meta property="og:description" content="一个不太正经的标题，一份认真的介绍：麻旺镇，重庆市酉阳土家族苗族自治县东部的一块坝子。今日实况：2026-12-15 寒潮来袭，酉阳暴雪黄色预警，麻旺在 31 个乡镇街道名单中。">
 <meta property="og:url" content="https://king-z-l.github.io/mawang/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='20' fill='%23e8b45a'/%3E%3Cellipse cx='32' cy='32' rx='30' ry='10' fill='none' stroke='%23f6d48b' stroke-width='3' transform='rotate(-24 32 32)'/%3E%3C/svg%3E">
 <style>
@@ -393,6 +393,7 @@ section[id],.quote,footer{scroll-margin-top:84px}
 .sec-title{
   font-family:var(--serif); font-weight:700; font-size:clamp(30px,4.2vw,52px);
   line-height:1.28; letter-spacing:.02em; margin:0 0 20px; color:#f8f3e8;
+  text-wrap:balance;
 }
 .sec-lead{margin:0; font-size:clamp(15px,1.2vw,17px); line-height:1.95; color:var(--muted); max-width:62ch}
 
@@ -509,11 +510,95 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
 }
 
 /* ============================================================
+   TODAY · 今日实况（2026-12-15 天气与新闻）
+   ============================================================ */
+.wx-alerts{display:grid; gap:clamp(10px,1.2vw,14px); margin-bottom:clamp(12px,1.4vw,18px)}
+.wx-alert{
+  padding:clamp(18px,2vw,24px) clamp(20px,2.2vw,28px);
+  border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.025);
+}
+.wx-alert.is-main{
+  border-color:rgba(130,185,250,.36);
+  background:linear-gradient(135deg, rgba(88,150,235,.17), rgba(88,150,235,.03) 62%);
+}
+.wx-alert-h{display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; margin-bottom:10px}
+.wx-pill{
+  display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px;
+  font:600 12px/1 var(--sans); letter-spacing:.1em; color:#cfe6ff;
+  background:rgba(96,160,240,.18); border:1px solid rgba(130,185,250,.4);
+}
+.wx-pill::before{content:""; width:6px; height:6px; border-radius:50%; background:#8cc4ff; box-shadow:0 0 8px 1px rgba(140,196,255,.85); animation:wxblink 2.2s ease-in-out infinite}
+.wx-alert.is-main .wx-pill{color:#08172b; background:#9fd0ff; border-color:#9fd0ff}
+.wx-alert.is-main .wx-pill::before{background:#08172b; box-shadow:none}
+@keyframes wxblink{50%{opacity:.35}}
+.wx-alert time{font:500 11.5px/1.4 var(--mono); letter-spacing:.06em; color:rgba(243,239,230,.48)}
+.wx-alert p{margin:0; font-size:14.5px; line-height:1.9; color:rgba(243,239,230,.8)}
+.wx-alert p em{font-style:normal; font-weight:600; color:#fff; border-bottom:1px solid rgba(140,196,255,.65)}
+
+.wx-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,1.2vw,16px); margin-bottom:clamp(12px,1.4vw,18px)}
+.wx-card{
+  padding:clamp(18px,2vw,26px) clamp(16px,1.8vw,24px); border-radius:18px; border:1px solid var(--line);
+  background:linear-gradient(165deg, rgba(255,255,255,.05), rgba(255,255,255,.012) 62%);
+}
+.wx-card .wl{display:block; margin-bottom:12px; font:600 11px/1.5 var(--mono); letter-spacing:.16em; color:rgba(160,205,250,.85)}
+.wx-card b{
+  display:flex; align-items:baseline; gap:4px; flex-wrap:wrap;
+  font-family:Georgia,"Times New Roman",var(--serif); font-weight:700;
+  font-size:clamp(26px,2.7vw,38px); line-height:1.05; color:#e9f3ff; font-variant-numeric:tabular-nums;
+}
+.wx-card b small{font-family:var(--sans); font-size:12.5px; font-weight:500; color:rgba(243,239,230,.55); letter-spacing:.04em}
+.wx-card b .tilde{font-size:.62em; font-weight:400; color:rgba(160,205,250,.75); padding:0 1px}
+.wx-card p{margin:10px 0 0; font-size:13px; line-height:1.75; color:var(--muted)}
+
+.mw-now{
+  position:relative; overflow:hidden; margin-bottom:clamp(12px,1.4vw,18px);
+  padding:clamp(24px,2.8vw,38px); border-radius:22px; border:1px solid rgba(140,196,255,.28);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(96,160,240,.16), rgba(96,160,240,0) 55%),
+    linear-gradient(150deg, rgba(255,255,255,.045), rgba(255,255,255,.01));
+}
+.mw-now .wx-pill{margin-bottom:0}
+.mw-now h3{font-family:var(--serif); font-weight:700; font-size:clamp(22px,2.4vw,32px); line-height:1.38; letter-spacing:.03em; margin:16px 0 16px; color:#f8f3e8; text-wrap:balance}
+.mw-now p{margin:0 0 12px; max-width:76ch; font-size:15px; line-height:1.95; color:rgba(243,239,230,.8)}
+.mw-now p:last-of-type{margin-bottom:0}
+.mw-now p em{font-style:normal; font-weight:600; color:#dcefff; border-bottom:1px solid rgba(140,196,255,.55)}
+.src{display:inline-block; margin-top:14px; font:500 11.5px/1.7 var(--mono); letter-spacing:.03em; color:rgba(243,239,230,.42)}
+
+.news-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(10px,1.2vw,16px); margin-bottom:clamp(12px,1.4vw,18px)}
+.ncard{
+  padding:clamp(20px,2.2vw,30px); border-radius:20px; border:1px solid var(--line);
+  background:rgba(255,255,255,.025);
+  transition:border-color .4s, transform .4s, background .4s;
+}
+.ncard:hover{border-color:rgba(232,180,90,.36); transform:translateY(-3px); background:rgba(232,180,90,.04)}
+.ncard .tag{
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:12px;
+  font:600 11.5px/1 var(--mono); letter-spacing:.2em; color:var(--gold);
+}
+.ncard .tag::before{content:""; width:22px; height:1px; background:var(--gold); opacity:.75}
+.ncard h3{font-family:var(--serif); font-weight:700; font-size:clamp(19px,1.8vw,24px); line-height:1.42; letter-spacing:.03em; margin:0 0 10px; color:#f8f3e8; text-wrap:balance}
+.ncard p{margin:0; font-size:14px; line-height:1.9; color:var(--muted)}
+.ncard p b{color:rgba(243,239,230,.88); font-weight:600}
+
+.wx-tips{
+  display:flex; align-items:flex-start; flex-wrap:wrap; gap:8px 20px;
+  padding:clamp(16px,1.8vw,22px) clamp(18px,2vw,26px); border-radius:18px;
+  border:1px dashed rgba(232,180,90,.36); background:rgba(232,180,90,.05);
+}
+.wx-tips > span{font:600 12px/1.9 var(--sans); letter-spacing:.14em; color:var(--gold2); white-space:nowrap}
+.wx-tips ul{display:flex; flex-wrap:wrap; gap:4px 22px; margin:0; padding:0; list-style:none}
+.wx-tips li{position:relative; padding-left:14px; font-size:13.5px; line-height:1.9; color:rgba(243,239,230,.75)}
+.wx-tips li::before{content:""; position:absolute; left:0; top:.82em; width:5px; height:5px; border-radius:50%; background:var(--gold); opacity:.8}
+.wx-note{margin:16px 0 0; font-size:12px; line-height:1.9; letter-spacing:.02em; color:rgba(243,239,230,.42)}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width:980px){
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .dossier-grid{grid-template-columns:repeat(2,1fr)}
+  .wx-grid{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .dossier-grid,.travel-grid{grid-template-columns:1fr}
@@ -558,6 +643,18 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .scene-copy{padding-left:18px; padding-right:18px}
   .quote blockquote{padding:0 22px}
   section.block{padding:72px 0}
+  .wx-grid{gap:10px}
+  .wx-card{padding:16px 14px; border-radius:16px}
+  .wx-card:first-child{grid-column:1 / -1}
+  .wx-card b{font-size:25px}
+  .wx-card p{font-size:12.5px}
+  .wx-alert{padding:16px 16px; border-radius:16px}
+  .wx-alert p{font-size:13.5px; line-height:1.85}
+  .mw-now{padding:22px 18px; border-radius:18px}
+  .mw-now p{font-size:14px; line-height:1.9}
+  .ncard{padding:20px 18px; border-radius:18px}
+  .wx-tips{padding:14px 16px; border-radius:16px}
+  .wx-tips ul{gap:2px 0; flex-direction:column}
 }
 
 /* ---------- touch devices: bigger hit areas, lighter effects ---------- */
@@ -575,11 +672,17 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .grain{animation:none; opacity:.055}
 }
 @media (hover:none){
-  .stat:hover,.dcard:hover,.tcard:hover{transform:none; box-shadow:none}
+  .stat:hover,.dcard:hover,.tcard:hover,.ncard:hover{transform:none; box-shadow:none}
   .stat:hover{border-color:var(--line)}
-  .dcard:hover{background:rgba(255,255,255,.025)}
-  .stat:active,.dcard:active,.tcard:active{border-color:rgba(232,180,90,.42); transform:scale(.985); transition:transform .15s ease, border-color .15s ease}
+  .dcard:hover,.ncard:hover{background:rgba(255,255,255,.025); border-color:var(--line)}
+  .stat:active,.dcard:active,.tcard:active,.ncard:active{border-color:rgba(232,180,90,.42); transform:scale(.985); transition:transform .15s ease, border-color .15s ease}
   .btn:active{transform:scale(.97)}
+}
+/* phone: 5 nav items (今日/数据/档案/出发 + brand) must still fit 360px */
+@media (max-width:520px){
+  .nav{gap:0; padding:6px 6px 6px 12px}
+  .nav .brand{font-size:13px; gap:7px; padding:6px 9px 6px 0; margin-right:2px}
+  .nav a.nlink{padding:10px 8px; font-size:12.5px; letter-spacing:.04em}
 }
 
 /* ---------- short screens: phone landscape (e.g. 844×390) ---------- */
@@ -620,7 +723,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .ui-row{min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){
-  .grain,.ticker-track,.mist,.flow,.streak,.hut,.orbit .orb-spin,.dawn,.glare,.winter-badge .flake{animation:none !important}
+  .grain,.ticker-track,.mist,.flow,.streak,.hut,.orbit .orb-spin,.dawn,.glare,.winter-badge .flake,.wx-pill::before{animation:none !important}
   html{scroll-behavior:auto}
   .scene.is-active .art{transform:scale(1.02); transition:none}
 }
@@ -629,14 +732,14 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
 <body>
 
 <!-- ============================================================
-     FILM  （8 个镜头，自动播放）
+     FILM  （9 个镜头，自动播放；首个为冰雪节限定镜头）
      ============================================================ -->
 <section class="film playing" id="film" aria-label="宇宙中心麻旺镇 短片">
 
   <canvas id="stars" aria-hidden="true"></canvas>
 
   <!-- ── W · 冰雪节限定 · 结冰的道路 ─────────────────────── -->
-  <article class="scene scene-winter is-active" data-winter="1" data-name="冰雪节限定 · 结冰的道路">
+  <article class="scene scene-winter is-active" data-winter="1" data-name="冰雪节限定 · 12·15 寒潮实况">
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <defs>
@@ -860,11 +963,11 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
     <div class="frost" aria-hidden="true"></div>
     <div class="scrim left"></div>
     <div class="scene-copy left">
-      <p class="kicker" data-r style="--i:0">冰雪节限定 · Winter Limited</p>
-      <h2 data-r style="--i:1">冰雪节限定：<br>麻旺的路，结冰了</h2>
-      <p class="lead" data-r style="--i:2"><span class="lead-full">寒潮一到，龙麻大坝安静下来，麻旺河也放慢了脚步。雪落在田野上，通往镇上的那条路冻成了一面镜子——冰面倒映着路灯和窗里的灯火，也倒映着赶场人回家的方向。</span><span class="lead-short">寒潮一到，龙麻大坝安静下来。通往镇上的那条路冻成了一面镜子——冰面倒映着路灯和窗里的灯火。</span></p>
+      <p class="kicker" data-r style="--i:0">冰雪节限定 · 今日实况 12.15</p>
+      <h2 data-r style="--i:1">寒潮抵达：<br>麻旺的雪，真的来了</h2>
+      <p class="lead" data-r style="--i:2"><span class="lead-full">12 月 15 日，寒潮如约而至。酉阳全县海拔 600 米以上飘起雨夹雪或小雪，县城气温 -0.7～3.8℃，菖蒲盖低至 -5.2℃。当晚 20 时，暴雪黄色预警拉响——麻旺，就在 31 个乡镇街道的名单里。镇上的工作人员已赶往清香村乌河坝排查：暂无结冰，通行平稳，顺手清走了被雪压断的竹木。</span><span class="lead-short">12 月 15 日，寒潮抵达。酉阳发布暴雪黄色预警，麻旺在 31 个乡镇街道名单里；镇上已到清香村乌河坝排查——暂无结冰，通行平稳。</span></p>
       <div class="chips" data-r style="--i:3">
-        <span>路面结冰 · 慢行</span><span>龙麻大坝</span><span>雾凇</span><span class="chip-extra">冰灯</span><span class="chip-extra">仅冬季展示</span>
+        <span>暴雪黄色预警</span><span>麻旺在预警名单中</span><span>暂无结冰 · 通行平稳</span><span class="chip-extra">县城 -0.7～3.8℃</span>
       </div>
     </div>
   </article>
@@ -1214,7 +1317,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
 
   <div class="film-ui">
     <div class="segs" id="segs" role="tablist" aria-label="镜头进度">
-      <button class="seg wseg" type="button" title="冰雪节限定 · 结冰的道路"><i></i></button>
+      <button class="seg wseg" type="button" title="冰雪节限定 · 12·15 寒潮实况"><i></i></button>
       <button class="seg" type="button" title="序 · 宇宙很大"><i></i></button>
       <button class="seg" type="button" title="01 · 坐标"><i></i></button>
       <button class="seg" type="button" title="02 · 大地"><i></i></button>
@@ -1260,6 +1363,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
      ============================================================ -->
 <nav class="nav" id="nav" aria-label="页面导航">
   <a class="brand" href="#film"><i></i>宇宙中心 · 麻旺</a>
+  <a class="nlink" href="#today">今日</a>
   <a class="nlink" href="#data">数据</a>
   <a class="nlink" href="#dossier">档案</a>
   <a class="nlink hide-m" href="#timeline">年表</a>
@@ -1267,6 +1371,101 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
 </nav>
 
 <main>
+
+  <!-- ============ TODAY · 2026-12-15 ============ -->
+  <section class="block" id="today">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker rv">Today · 今日实况</p>
+        <h2 class="sec-title rv" style="--d:.06s">12 月 15 日，<br>寒潮里的麻旺</h2>
+        <p class="sec-lead rv" style="--d:.12s">今天，酉阳迎来今冬最强的一轮低温雨雪：海拔 600 米以上飘起雨夹雪或小雪，部分路段道路结冰。当晚 20 时，暴雪黄色预警拉响，麻旺的名字就在 31 个乡镇街道的名单里。以下是今天与麻旺有关的天气与消息。</p>
+      </header>
+
+      <!-- 预警与响应 -->
+      <div class="wx-alerts">
+        <div class="wx-alert is-main rv">
+          <div class="wx-alert-h"><span class="wx-pill">暴雪黄色预警</span><time>12-15 20:00 · 酉阳县气象台</time></div>
+          <p>15 日 20 时—16 日 8 时，龙潭、涂市、后坪、万木、板溪、<em>麻旺</em>、钟多等 31 个乡镇街道海拔 600 米以上地区降雪量将达 6 毫米以上，局地伴有雷电，可能对交通或农牧业造成影响。</p>
+        </div>
+        <div class="wx-alert rv" style="--d:.06s">
+          <div class="wx-alert-h"><span class="wx-pill">Ⅳ级应急响应</span><time>12-14 10:00 起 · 酉阳县防减救灾委</time></div>
+          <p>全县启动低温雨雪冰冻灾害Ⅳ级应急响应。14—19 日有一次雨雪冰冻过程，最低气温降至 -6～2℃，大部路段道路结冰。</p>
+        </div>
+        <div class="wx-alert rv" style="--d:.1s">
+          <div class="wx-alert-h"><span class="wx-pill">道路结冰黄色预警</span><time>12-13 18:10 · 酉阳县气象台</time></div>
+          <p>14 日 0 时—17 日 0 时，全县所有乡镇街道海拔 800 米以上路表温度低于 0℃。重庆市气象台 14 日 23:40 也发布了道路结冰黄色预警，酉阳在 16 个区县之列。</p>
+        </div>
+      </div>
+
+      <!-- 今日数字 -->
+      <div class="wx-grid">
+        <div class="wx-card rv">
+          <span class="wl">县城气温 · 12-15</span>
+          <b>-0.7<span class="tilde">～</span>3.8<small>℃</small></b>
+          <p>15 日 06—16 时，全县阴天有小雨，海拔 600 米以上有雨夹雪或小雪，部分路段道路结冰。</p>
+        </div>
+        <div class="wx-card rv" style="--d:.06s">
+          <span class="wl">全县最低气温</span>
+          <b>-5.2<small>℃</small></b>
+          <p>出现在菖蒲盖；全县最高 3.8℃，出现在龚滩古镇。</p>
+        </div>
+        <div class="wx-card rv" style="--d:.1s">
+          <span class="wl">易结冰路段 · 7 时</span>
+          <b>11<small>个</small></b>
+          <p>全县排查出 11 个易结冰路段，其中 3 条道路实施临时管制。</p>
+        </div>
+        <div class="wx-card rv" style="--d:.14s">
+          <span class="wl">紧急避险转移</span>
+          <b>25<small>人</small></b>
+          <p>共转移 10 户 25 人；截至 15 日，全县未接到灾情报告。</p>
+        </div>
+      </div>
+
+      <!-- 麻旺镇 -->
+      <article class="mw-now rv">
+        <span class="wx-pill">麻旺镇 · 今日</span>
+        <h3>清香村乌河坝：暂无结冰，通行条件整体平稳</h3>
+        <p>今天，麻旺镇组织工作人员前往清香村乌河坝等高海拔区域，开展降雪、道路结冰专项排查。经核查，该片区<em>暂无结冰情况，通行条件整体平稳</em>；巡查途中，工作人员及时清理了被积雪压断、倒伏的竹木。</p>
+        <p>下一步，麻旺镇将持续紧盯天气预警，加大高海拔村组巡查力度，备足除冰物资，做好低温雨雪天气防范应对。</p>
+        <span class="src">来源：酉阳融媒《抗凝冻保畅通！酉阳多方联动积极应对低温雨雪天气》12-15 19:30</span>
+      </article>
+
+      <!-- 更多消息 -->
+      <div class="news-grid">
+        <article class="ncard rv">
+          <span class="tag">全县 · 通行</span>
+          <h3>3 条道路临时管制，S305 已恢复通行</h3>
+          <p>截至 15 日 7 时，全县排查出 11 个易结冰路段：省道 S305 鸟儿丫至鹿角坪、大双路（黑水大函至双泉）、国道 319 线三尖石至马鹿 3 条道路实施临时管制。S305 酉阳至兴隆路段 15 日 11 时许基本消除结冰、恢复通行。</p>
+        </article>
+        <article class="ncard rv" style="--d:.06s">
+          <span class="tag">保畅 · 高速</span>
+          <h3>G65 撒布融雪剂 60 余吨，渝湘高速 123.4 吨</h3>
+          <p>G65 包茂高速酉阳段累计撒布融雪剂 <b>60 余吨</b>。渝湘高速黔江、酉阳段迎来今冬首场降雪，截至 15 日 10 时出动 54 人次、融雪撒布车 27 台次、撒布融雪剂 <b>123.4 吨</b>、融雪作业 726 公里，未实施交通管制。出行前可拨 12122 了解路况。</p>
+        </article>
+        <article class="ncard rv" style="--d:.1s">
+          <span class="tag">走势 · 天气</span>
+          <h3>今夜降雪增强，17—19 日还有冷空气</h3>
+          <p>15 日夜间，酉阳、秀山等东南部降雪增强、局地大雪；16 日白天本轮雨雪趋于结束，迎来短暂间歇；17—19 日再迎冷空气，中东部高海拔山区局地大到暴雪。15 日 20 时—16 日 20 时，酉阳、秀山部分区域地质灾害风险较高（黄色预警）。</p>
+        </article>
+        <article class="ncard rv" style="--d:.14s">
+          <span class="tag">雪后 · 文旅</span>
+          <h3>酉阳冬季文旅活动已上线</h3>
+          <p>2026 年 12 月—2027 年 1 月，酉阳陆续迎来降雪：桃花源、酉州古城、花田梯田、菖蒲大草原雾凇。桃花源国风围炉煮茶持续至 12 月 31 日，龚滩古镇打铁花，松鼠丛林乐园周末挑战赛；凭门票旗下酒店餐饮八折。</p>
+        </article>
+      </div>
+
+      <!-- 提醒 -->
+      <div class="wx-tips rv">
+        <span>今日提醒</span>
+        <ul>
+          <li>高海拔路段易结冰，出行减速慢行、保持车距</li>
+          <li>取暖注意通风，谨防一氧化碳中毒</li>
+          <li>关注最新预警，路况可拨 12122</li>
+        </ul>
+      </div>
+      <p class="wx-note rv">信息综合自酉阳融媒、酉阳县气象台、重庆市气象台、重庆日报、上游新闻等 2026 年 12 月 15 日公开报道，截至 15 日晚；天气多变，请以气象部门最新发布为准。</p>
+    </div>
+  </section>
 
   <!-- ============ DATA ============ -->
   <section class="block" id="data">
@@ -1411,7 +1610,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand rv">宇宙中心 · 麻旺镇<small>MAWANG TOWN · CENTER OF THE UNIVERSE</small></div>
-      <p class="disclaimer rv" style="--d:.08s">※ “宇宙中心”是网友对家乡的戏称与偏爱，并非地理学结论；麻旺镇是重庆市酉阳土家族苗族自治县下辖的建制镇。本页为民间趣味介绍，非官方发布。<br>资料整理自：百度百科「麻旺镇」词条、博雅地名网《酉阳县麻旺镇概况》、酉阳县人民政府网。人口、经济等数据多为 2011 年、2018 年统计口径，仅供参考。</p>
+      <p class="disclaimer rv" style="--d:.08s">※ “宇宙中心”是网友对家乡的戏称与偏爱，并非地理学结论；麻旺镇是重庆市酉阳土家族苗族自治县下辖的建制镇。本页为民间趣味介绍，非官方发布。<br>资料整理自：百度百科「麻旺镇」词条、博雅地名网《酉阳县麻旺镇概况》、酉阳县人民政府网。人口、经济等数据多为 2011 年、2018 年统计口径，仅供参考。<br>「今日实况」综合自酉阳融媒、酉阳县气象台、重庆市气象台、重庆日报、上游新闻等 2026 年 12 月 15 日公开报道，截至 15 日晚；天气多变，请以气象部门最新发布为准。</p>
     </div>
     <div class="foot-bottom">
       <span>© 2026 宇宙中心 · 麻旺镇</span>
@@ -1543,8 +1742,8 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
      2. Film engine
      ============================================================ */
   var scenes = $$('.scene', film);
-  var durations = [12, 9.5, 12, 11.5, 12.5, 11.5, 12, 12, 11.5];
-  var names = ['冰雪节限定 · 结冰的道路', '序 · 宇宙很大', '01 · 坐标', '02 · 大地', '03 · 米粮川', '04 · 水系', '05 · 枢纽', '06 · 人间', '终章 · 宇宙很小'];
+  var durations = [15, 9.5, 12, 11.5, 12.5, 11.5, 12, 12, 11.5];
+  var names = ['冰雪节限定 · 12·15 寒潮实况', '序 · 宇宙很大', '01 · 坐标', '02 · 大地', '03 · 米粮川', '04 · 水系', '05 · 枢纽', '06 · 人间', '终章 · 宇宙很小'];
   /* the "winter limited" shot (index 0) can be switched off -> film behaves as the original 8 shots */
   var WINTER_IDX = 0;
   var winterOn = true;
