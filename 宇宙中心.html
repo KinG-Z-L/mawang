@@ -250,6 +250,47 @@ button{font-family:inherit}
 .film-top .ft-brand i{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px 2px rgba(232,180,90,.7)}
 .film-top .ft-counter{color:var(--gold2); white-space:nowrap}
 .film-top .ft-counter span{color:rgba(243,239,230,.45)}
+.film-top .ft-right{display:flex; align-items:center; gap:14px}
+
+/* winter-limited badge (toggle) */
+.winter-badge{
+  pointer-events:auto; display:inline-flex; align-items:center; gap:7px;
+  padding:7px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  font:600 11px/1 var(--mono); letter-spacing:.16em; color:#e3f5ff;
+  border:1px solid rgba(150,215,255,.5);
+  background:linear-gradient(135deg, rgba(80,165,230,.32), rgba(190,235,255,.1));
+  box-shadow:0 0 20px -4px rgba(120,200,255,.6), inset 0 0 12px rgba(150,220,255,.16);
+  transition:color .3s, border-color .3s, background .3s, box-shadow .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+.winter-badge svg{width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; flex:none}
+.winter-badge .flake{color:#bfe9ff; filter:drop-shadow(0 0 5px rgba(140,215,255,.95)); animation:flakeSpin 14s linear infinite}
+.winter-badge:hover{border-color:#bfe9ff; color:#fff}
+.winter-badge[aria-pressed="false"]{color:rgba(243,239,230,.48); border-color:rgba(255,255,255,.16); background:rgba(255,255,255,.04); box-shadow:none}
+.winter-badge[aria-pressed="false"] .flake{animation:none; color:rgba(243,239,230,.4); filter:none}
+@keyframes flakeSpin{to{transform:rotate(360deg)}}
+
+/* snowfall canvas + winter scene skin */
+#snow{position:absolute; inset:0; z-index:5; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity 1.4s ease}
+.film.is-winter #snow{opacity:1}
+.scene-winter{background:#050a18}
+.scene-winter .frost{
+  position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(46% 34% at 0% 0%, rgba(175,220,255,.2), rgba(175,220,255,0) 70%),
+    radial-gradient(46% 34% at 100% 0%, rgba(175,220,255,.16), rgba(175,220,255,0) 70%),
+    radial-gradient(58% 42% at 0% 100%, rgba(190,228,255,.26), rgba(190,228,255,0) 70%),
+    radial-gradient(58% 42% at 100% 100%, rgba(190,228,255,.22), rgba(190,228,255,0) 70%);
+}
+.lead-short{display:none}
+.scene-winter .kicker{color:#a9dcff}
+.scene-winter .kicker::before{background:#a9dcff}
+.scene-winter h2{text-shadow:0 4px 30px rgba(0,10,30,.78)}
+.scene-winter .lead{color:rgba(232,242,252,.84)}
+.scene-winter .chips span{color:#dbf2ff; border-color:rgba(140,210,255,.4); background:rgba(90,170,230,.13)}
+.glare{animation:glare 9s ease-in-out infinite alternate}
+.glare.g2{animation-duration:13s; animation-delay:-5s}
+@keyframes glare{from{transform:translateX(-240px)} to{transform:translateX(1320px)}}
 
 .film-ui{
   position:absolute; left:0; right:0; bottom:0; z-index:7;
@@ -487,6 +528,15 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .nav .nlink.hide-m{display:none}
   .scene-name{display:none}
   .film-top{letter-spacing:.16em}
+  .winter-badge{padding:6px 10px; font-size:10.5px; letter-spacing:.1em}
+  .film-top .ft-right{gap:10px}
+}
+/* phone portrait: lift the winter art so the frozen road stays visible above the copy */
+@media (max-width:760px) and (min-height:561px){
+  .scene-winter .art{top:-30%; height:130%}
+  .scene-winter .lead-full{display:none}
+  .scene-winter .lead-short{display:inline}
+  .scene-winter .chip-extra{display:none}
 }
 @media (max-width:520px){
   .stat-grid{grid-template-columns:repeat(2,1fr); gap:10px}
@@ -503,6 +553,8 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .finale-line{font-size:21px; letter-spacing:.02em}
   .finale-note{font-size:12.5px; letter-spacing:.08em}
   .film-top{font-size:10.5px}
+  .film-top .ft-brand span{display:none}
+  .winter-badge{padding:6px 9px; font-size:10px; letter-spacing:.06em; gap:5px}
   .scene-copy{padding-left:18px; padding-right:18px}
   .quote blockquote{padding:0 22px}
   section.block{padding:72px 0}
@@ -556,6 +608,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .finale-actions{margin-top:14px}
   .btn{padding:10px 20px; font-size:13px}
   .film-top{padding-top:calc(12px + env(safe-area-inset-top, 0px)); padding-bottom:8px}
+  .winter-badge{padding:5px 9px; font-size:10px; letter-spacing:.06em}
   .scene-name{display:none}
   .film-ui{padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px))}
   .segs{margin-bottom:4px}
@@ -567,7 +620,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .ui-row{min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){
-  .grain,.ticker-track,.mist,.flow,.streak,.hut,.orbit .orb-spin,.dawn{animation:none !important}
+  .grain,.ticker-track,.mist,.flow,.streak,.hut,.orbit .orb-spin,.dawn,.glare,.winter-badge .flake{animation:none !important}
   html{scroll-behavior:auto}
   .scene.is-active .art{transform:scale(1.02); transition:none}
 }
@@ -582,8 +635,242 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
 
   <canvas id="stars" aria-hidden="true"></canvas>
 
+  <!-- ── W · 冰雪节限定 · 结冰的道路 ─────────────────────── -->
+  <article class="scene scene-winter is-active" data-winter="1" data-name="冰雪节限定 · 结冰的道路">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#040916"/><stop offset=".42" stop-color="#0c1d37"/>
+            <stop offset=".68" stop-color="#244568"/><stop offset=".88" stop-color="#6f8dab"/><stop offset="1" stop-color="#b3c8dc"/>
+          </linearGradient>
+          <radialGradient id="wdusk" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd7a0" stop-opacity=".6"/><stop offset=".45" stop-color="#f0a878" stop-opacity=".2"/><stop offset="1" stop-color="#f0a878" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wmoon" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f6fbff"/><stop offset=".7" stop-color="#dbe9fb"/><stop offset="1" stop-color="#b9d0ea"/>
+          </radialGradient>
+          <radialGradient id="wmoonglow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#cfe4ff" stop-opacity=".5"/><stop offset=".5" stop-color="#cfe4ff" stop-opacity=".14"/><stop offset="1" stop-color="#cfe4ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="wfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33527a"/><stop offset="1" stop-color="#1c3352"/></linearGradient>
+          <linearGradient id="wmid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3350"/><stop offset="1" stop-color="#10233c"/></linearGradient>
+          <linearGradient id="wbank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4effb"/><stop offset=".45" stop-color="#bfd5ea"/><stop offset="1" stop-color="#8caacd"/></linearGradient>
+          <linearGradient id="wice" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3f3ff"/><stop offset=".16" stop-color="#b4d9f6"/><stop offset=".42" stop-color="#77acd9"/>
+            <stop offset=".7" stop-color="#4c80b0"/><stop offset="1" stop-color="#2c5682"/>
+          </linearGradient>
+          <radialGradient id="wlamp" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffe7b8" stop-opacity=".85"/><stop offset=".35" stop-color="#ffcf8a" stop-opacity=".32"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wpool" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd9a0" stop-opacity=".6"/><stop offset=".55" stop-color="#ffcf8a" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="wrefl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe0aa" stop-opacity=".55"/><stop offset=".5" stop-color="#ffd08a" stop-opacity=".2"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="wiceglow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff0c4" stop-opacity=".9"/><stop offset=".4" stop-color="#9fe0ff" stop-opacity=".5"/><stop offset="1" stop-color="#7fd0ff" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="warmwin" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffc987" stop-opacity=".6"/><stop offset="1" stop-color="#ffc987" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="wblur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="wblur2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+          <clipPath id="wroadclip"><polygon points="720,468 170,900 1270,900"/></clipPath>
+          <!-- street lamp: base at (0,0), head at (48,-310); scale t for perspective -->
+          <g id="wlampg">
+            <line x1="0" y1="0" x2="0" y2="-300" stroke="#0a1729" stroke-width="7" stroke-linecap="round"/>
+            <path d="M0 -298 Q 12 -318 46 -312" fill="none" stroke="#0a1729" stroke-width="7" stroke-linecap="round"/>
+            <line x1="-9" y1="-302" x2="9" y2="-302" stroke="#dcecfa" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+            <circle cx="48" cy="-310" r="64" fill="url(#wlamp)"/>
+            <circle cx="48" cy="-310" r="12" fill="#ffe9bd"/>
+            <circle cx="48" cy="-310" r="5.5" fill="#fffaf0"/>
+          </g>
+          <!-- rime tree (雾凇) -->
+          <g id="wrime">
+            <path d="M0 0 C -4 -70 2 -140 6 -200 C 8 -232 10 -252 12 -270" fill="none" stroke="#0b182a" stroke-width="13" stroke-linecap="round"/>
+            <path d="M4 -118 C -28 -136 -50 -166 -68 -204 M4 -148 C 34 -166 56 -194 72 -230 M6 -188 C -20 -204 -36 -230 -46 -260 M8 -212 C 28 -224 44 -244 54 -268 M2 -88 C -26 -98 -46 -118 -60 -144 M6 -160 C 22 -176 36 -200 44 -226" fill="none" stroke="#0b182a" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M0 -2 C -4 -70 2 -140 6 -200 C 8 -232 10 -252 12 -270" fill="none" stroke="#e4f2ff" stroke-width="3.4" stroke-linecap="round" opacity=".55" transform="translate(-2 -3)"/>
+            <path d="M4 -118 C -28 -136 -50 -166 -68 -204 M4 -148 C 34 -166 56 -194 72 -230 M6 -188 C -20 -204 -36 -230 -46 -260 M8 -212 C 28 -224 44 -244 54 -268 M2 -88 C -26 -98 -46 -118 -60 -144 M6 -160 C 22 -176 36 -200 44 -226" fill="none" stroke="#e8f4ff" stroke-width="2.4" stroke-linecap="round" opacity=".8" transform="translate(-2 -3)"/>
+            <g fill="#f2faff" opacity=".85">
+              <circle cx="-68" cy="-206" r="4"/><circle cx="72" cy="-232" r="4"/><circle cx="-46" cy="-262" r="3.6"/><circle cx="54" cy="-270" r="3.6"/>
+              <circle cx="-60" cy="-146" r="3.4"/><circle cx="44" cy="-228" r="3.4"/><circle cx="12" cy="-272" r="3.6"/>
+            </g>
+          </g>
+          <!-- ice lantern (冰灯) -->
+          <g id="wicec">
+            <circle cx="0" cy="10" r="66" fill="url(#wiceglow)" opacity=".9"/>
+            <ellipse cx="0" cy="54" rx="52" ry="14" fill="#bfe9ff" opacity=".3" filter="url(#wblur2)"/>
+            <path d="M-34 -10 L0 -28 L34 -10 L0 8 Z" fill="#d7f1ff" opacity=".92"/>
+            <path d="M-34 -10 L0 8 L0 52 L-34 34 Z" fill="#7fc4ee" opacity=".9"/>
+            <path d="M34 -10 L0 8 L0 52 L34 34 Z" fill="#3f8fc6" opacity=".92"/>
+            <path d="M-16 1 L0 -8 L16 1 L0 10 Z" fill="#fff1c8" opacity=".95"/>
+            <path d="M-34 -10 L0 8 L34 -10" fill="none" stroke="#f2fbff" stroke-width="2" opacity=".8"/>
+          </g>
+        </defs>
+
+        <!-- sky -->
+        <rect width="1440" height="900" fill="url(#wsky)"/>
+        <g fill="#e6efff">
+          <circle cx="150" cy="70" r="1.5" opacity=".7"/><circle cx="360" cy="120" r="1.1" opacity=".5"/><circle cx="560" cy="60" r="1.4" opacity=".6"/>
+          <circle cx="760" cy="130" r="1" opacity=".5"/><circle cx="960" cy="50" r="1.2" opacity=".55"/><circle cx="1330" cy="160" r="1.1" opacity=".5"/>
+          <circle cx="240" cy="200" r="1" opacity=".4"/><circle cx="1080" cy="330" r="1" opacity=".35"/><circle cx="860" cy="220" r="1.2" opacity=".45"/>
+        </g>
+        <!-- moon + dusk glow -->
+        <circle cx="1120" cy="210" r="150" fill="url(#wmoonglow)"/>
+        <circle cx="1120" cy="210" r="46" fill="url(#wmoon)"/>
+        <circle cx="660" cy="470" r="430" fill="url(#wdusk)"/>
+        <!-- far snow mountains -->
+        <path id="wfar1" d="M0 452 C 140 420 240 436 360 418 C 470 402 560 428 660 438 C 760 448 840 414 940 422 C 1060 432 1160 400 1270 422 C 1350 438 1400 450 1440 446 L1440 520 L0 520 Z" fill="url(#wfar)"/>
+        <use href="#wfar1" fill="none" stroke="#cfe3f7" stroke-opacity=".55" stroke-width="2.4"/>
+        <path d="M0 478 C 120 462 220 470 340 458 C 470 446 560 468 690 474 L 750 474 C 860 468 980 452 1100 462 C 1220 472 1340 460 1440 466 L1440 520 L0 520 Z" fill="url(#wmid)"/>
+
+        <!-- frozen road surface (ice) -->
+        <polygon points="720,470 170,900 1270,900" fill="url(#wice)"/>
+        <g clip-path="url(#wroadclip)">
+          <polygon class="glare" points="-120,900 300,468 420,468 60,900" fill="#ffffff" opacity=".15"/>
+          <polygon class="glare g2" points="240,900 620,468 700,468 380,900" fill="#dff3ff" opacity=".1"/>
+          <polygon points="720,470 630,900 810,900" fill="#ffffff" opacity=".13" filter="url(#wblur)"/>
+          <!-- tyre tracks frozen into the ice -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 330 900 C 420 760 560 600 712 476" stroke="#16375c" stroke-opacity=".5" stroke-width="8"/>
+            <path d="M 392 900 C 470 760 590 600 714 476" stroke="#16375c" stroke-opacity=".5" stroke-width="8"/>
+            <path d="M 1048 900 C 970 760 850 600 726 476" stroke="#16375c" stroke-opacity=".5" stroke-width="8"/>
+            <path d="M 1110 900 C 1020 760 880 600 728 476" stroke="#16375c" stroke-opacity=".5" stroke-width="8"/>
+            <path d="M 330 900 C 420 760 560 600 712 476" stroke="#e2f2ff" stroke-opacity=".28" stroke-width="2"/>
+            <path d="M 392 900 C 470 760 590 600 714 476" stroke="#e2f2ff" stroke-opacity=".28" stroke-width="2"/>
+            <path d="M 1048 900 C 970 760 850 600 726 476" stroke="#e2f2ff" stroke-opacity=".28" stroke-width="2"/>
+            <path d="M 1110 900 C 1020 760 880 600 728 476" stroke="#e2f2ff" stroke-opacity=".28" stroke-width="2"/>
+          </g>
+          <!-- ice cracks -->
+          <g fill="none" stroke="#f0f9ff" stroke-opacity=".4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 470 760 l 46 30 l -22 42 l 52 26 M 516 790 l 38 -12"/>
+            <path d="M 880 640 l -44 28 l 26 40 l -30 34 M 862 708 l -40 6"/>
+            <path d="M 620 560 l 30 22 l -14 30"/>
+            <path d="M 1000 800 l 36 26 l -18 36 M 1018 862 l 40 10"/>
+            <path d="M 380 860 l 30 -6 l 18 22"/>
+            <path d="M 760 600 l -24 26 l 18 24"/>
+          </g>
+          <!-- glints on the ice -->
+          <g fill="#ffffff">
+            <circle cx="706" cy="566" r="2" opacity=".7"/><circle cx="672" cy="640" r="2.4" opacity=".6"/><circle cx="770" cy="676" r="2.2" opacity=".65"/>
+            <circle cx="590" cy="748" r="2.6" opacity=".55"/><circle cx="842" cy="792" r="2.8" opacity=".6"/><circle cx="634" cy="836" r="2.4" opacity=".5"/>
+            <circle cx="806" cy="602" r="1.8" opacity=".7"/><circle cx="934" cy="742" r="2.4" opacity=".5"/><circle cx="512" cy="690" r="2" opacity=".55"/>
+            <circle cx="736" cy="760" r="1.8" opacity=".6"/><circle cx="904" cy="856" r="2.4" opacity=".45"/>
+          </g>
+        </g>
+
+        <!-- snow banks hugging the road -->
+        <path d="M0 470 L720 470 C 692 498 646 520 606 556 C 574 586 562 620 524 640 C 486 660 474 700 436 720 C 396 740 384 780 344 800 C 304 822 262 860 228 900 L0 900 Z" fill="url(#wbank)"/>
+        <path d="M1440 470 L720 470 C 748 498 794 520 834 556 C 866 586 878 620 916 640 C 954 660 966 700 1004 720 C 1044 740 1056 780 1096 800 C 1136 822 1178 860 1212 900 L1440 900 Z" fill="url(#wbank)"/>
+        <path d="M720 470 C 692 498 646 520 606 556 C 574 586 562 620 524 640 C 486 660 474 700 436 720 C 396 740 384 780 344 800 C 304 822 262 860 228 900" fill="none" stroke="#7d9fc4" stroke-opacity=".55" stroke-width="3"/>
+        <path d="M720 470 C 748 498 794 520 834 556 C 866 586 878 620 916 640 C 954 660 966 700 1004 720 C 1044 740 1056 780 1096 800 C 1136 822 1178 860 1212 900" fill="none" stroke="#7d9fc4" stroke-opacity=".55" stroke-width="3"/>
+        <g fill="#8fb0d2" opacity=".5" filter="url(#wblur)">
+          <ellipse cx="150" cy="700" rx="160" ry="26"/><ellipse cx="1300" cy="720" rx="170" ry="26"/>
+          <ellipse cx="420" cy="620" rx="110" ry="18"/><ellipse cx="1010" cy="626" rx="120" ry="18"/>
+        </g>
+        <g fill="#ffffff" opacity=".75">
+          <circle cx="90" cy="790" r="2.4"/><circle cx="160" cy="830" r="1.8"/><circle cx="250" cy="760" r="2"/><circle cx="330" cy="820" r="1.6"/>
+          <circle cx="1180" cy="770" r="2"/><circle cx="1270" cy="820" r="2.4"/><circle cx="1340" cy="760" r="1.8"/><circle cx="1100" cy="840" r="1.6"/>
+          <circle cx="470" cy="600" r="1.6"/><circle cx="960" cy="604" r="1.6"/><circle cx="640" cy="520" r="1.3"/><circle cx="800" cy="522" r="1.3"/>
+        </g>
+
+        <!-- warm windows of the town at the end of the road -->
+        <ellipse cx="628" cy="452" rx="120" ry="34" fill="url(#warmwin)" opacity=".85"/>
+        <g fill="#0b1a2e">
+          <rect x="566" y="448" width="44" height="24"/><path d="M560 448 L588 432 L616 448 Z"/>
+          <rect x="616" y="454" width="38" height="18"/><path d="M611 454 L635 442 L659 454 Z"/>
+          <rect x="660" y="444" width="34" height="28"/><path d="M655 444 L677 430 L699 444 Z"/>
+        </g>
+        <g fill="#f7c469">
+          <rect x="574" y="456" width="7" height="8"/><rect x="592" y="456" width="7" height="8"/>
+          <rect x="626" y="460" width="6" height="7"/><rect x="642" y="460" width="6" height="7"/>
+          <rect x="668" y="452" width="6" height="8"/><rect x="682" y="452" width="5" height="8"/>
+        </g>
+        <ellipse cx="822" cy="452" rx="110" ry="32" fill="url(#warmwin)" opacity=".8"/>
+        <g fill="#0b1a2e">
+          <rect x="764" y="446" width="42" height="26"/><path d="M758 446 L785 430 L812 446 Z"/>
+          <rect x="812" y="454" width="36" height="18"/><path d="M807 454 L830 442 L853 454 Z"/>
+          <rect x="854" y="448" width="30" height="24"/><path d="M849 448 L869 434 L889 448 Z"/>
+        </g>
+        <g fill="#f7c469">
+          <rect x="772" y="454" width="7" height="8"/><rect x="790" y="454" width="6" height="8"/>
+          <rect x="822" y="460" width="6" height="7"/><rect x="836" y="460" width="5" height="7"/>
+          <rect x="862" y="456" width="6" height="7"/><rect x="874" y="456" width="5" height="7"/>
+        </g>
+
+        <!-- rime trees on the banks (far -> near) -->
+        <use href="#wrime" transform="translate(548 502) scale(.17)"/>
+        <use href="#wrime" transform="translate(892 502) scale(-.17 .17)"/>
+        <use href="#wrime" transform="translate(505 585) scale(.36)"/>
+        <use href="#wrime" transform="translate(935 590) scale(-.36 .36)"/>
+        <use href="#wrime" transform="translate(282 690) scale(.62)"/>
+        <use href="#wrime" transform="translate(1160 700) scale(-.62 .62)"/>
+        <use href="#wrime" transform="translate(74 852) scale(1.02)"/>
+        <use href="#wrime" transform="translate(1388 862) scale(-1.04 1.04)"/>
+
+        <!-- lamp light pools + reflections on the ice -->
+        <g>
+          <ellipse cx="658" cy="532" rx="24" ry="6" fill="url(#wpool)" opacity=".7"/>
+          <ellipse cx="777" cy="527" rx="22" ry="5" fill="url(#wpool)" opacity=".7"/>
+          <ellipse cx="601" cy="589" rx="46" ry="11" fill="url(#wpool)" opacity=".75"/>
+          <ellipse cx="834" cy="584" rx="44" ry="10" fill="url(#wpool)" opacity=".75"/>
+          <ellipse cx="526" cy="664" rx="75" ry="18" fill="url(#wpool)" opacity=".8"/>
+          <ellipse cx="909" cy="659" rx="73" ry="17" fill="url(#wpool)" opacity=".8"/>
+          <ellipse cx="430" cy="760" rx="112" ry="26" fill="url(#wpool)" opacity=".85"/>
+          <ellipse cx="1002" cy="752" rx="109" ry="26" fill="url(#wpool)" opacity=".85"/>
+          <ellipse cx="315" cy="875" rx="156" ry="37" fill="url(#wpool)" opacity=".9"/>
+          <ellipse cx="1116" cy="866" rx="153" ry="36" fill="url(#wpool)" opacity=".9"/>
+        </g>
+        <g>
+          <ellipse cx="651" cy="534" rx="3" ry="15" fill="url(#wrefl)" opacity=".7"/>
+          <ellipse cx="784" cy="530" rx="3" ry="14" fill="url(#wrefl)" opacity=".7"/>
+          <ellipse cx="588" cy="594" rx="5" ry="30" fill="url(#wrefl)" opacity=".75"/>
+          <ellipse cx="847" cy="590" rx="5" ry="29" fill="url(#wrefl)" opacity=".75"/>
+          <ellipse cx="504" cy="672" rx="9" ry="48" fill="url(#wrefl)" opacity=".8"/>
+          <ellipse cx="931" cy="668" rx="9" ry="47" fill="url(#wrefl)" opacity=".8"/>
+          <ellipse cx="397" cy="774" rx="13" ry="73" fill="url(#wrefl)" opacity=".85"/>
+          <ellipse cx="1034" cy="764" rx="13" ry="70" fill="url(#wrefl)" opacity=".85"/>
+          <ellipse cx="269" cy="893" rx="18" ry="101" fill="url(#wrefl)" opacity=".9"/>
+          <ellipse cx="1161" cy="884" rx="18" ry="99" fill="url(#wrefl)" opacity=".9"/>
+          <ellipse cx="720" cy="522" rx="52" ry="40" fill="url(#wrefl)" opacity=".5"/>
+        </g>
+
+        <!-- street lamps (far -> near) -->
+        <use href="#wlampg" transform="translate(647 530) scale(.14)"/>
+        <use href="#wlampg" transform="translate(788 526) scale(-.13 .13)"/>
+        <use href="#wlampg" transform="translate(580 586) scale(.27)"/>
+        <use href="#wlampg" transform="translate(855 582) scale(-.26 .26)"/>
+        <use href="#wlampg" transform="translate(491 659) scale(.44)"/>
+        <use href="#wlampg" transform="translate(944 655) scale(-.43 .43)"/>
+        <use href="#wlampg" transform="translate(377 754) scale(.66)"/>
+        <use href="#wlampg" transform="translate(1053 745) scale(-.64 .64)"/>
+        <use href="#wlampg" transform="translate(242 866) scale(.92)"/>
+        <use href="#wlampg" transform="translate(1188 857) scale(-.9 .9)"/>
+
+        <!-- ice lanterns of the ice festival -->
+        <use href="#wicec" transform="translate(1050 700) scale(.7)"/>
+        <use href="#wicec" transform="translate(372 700) scale(.66)"/>
+        <use href="#wicec" transform="translate(170 772) scale(.95)"/>
+        <use href="#wicec" transform="translate(1180 780) scale(1.05)"/>
+        <use href="#wicec" transform="translate(1280 846) scale(1.35)"/>
+      </svg>
+    </div>
+    <div class="frost" aria-hidden="true"></div>
+    <div class="scrim left"></div>
+    <div class="scene-copy left">
+      <p class="kicker" data-r style="--i:0">冰雪节限定 · Winter Limited</p>
+      <h2 data-r style="--i:1">冰雪节限定：<br>麻旺的路，结冰了</h2>
+      <p class="lead" data-r style="--i:2"><span class="lead-full">寒潮一到，龙麻大坝安静下来，麻旺河也放慢了脚步。雪落在田野上，通往镇上的那条路冻成了一面镜子——冰面倒映着路灯和窗里的灯火，也倒映着赶场人回家的方向。</span><span class="lead-short">寒潮一到，龙麻大坝安静下来。通往镇上的那条路冻成了一面镜子——冰面倒映着路灯和窗里的灯火。</span></p>
+      <div class="chips" data-r style="--i:3">
+        <span>路面结冰 · 慢行</span><span>龙麻大坝</span><span>雾凇</span><span class="chip-extra">冰灯</span><span class="chip-extra">仅冬季展示</span>
+      </div>
+    </div>
+  </article>
+
   <!-- ── 0 · 序 ─────────────────────────────────────────── -->
-  <article class="scene scene-space is-active" data-name="序 · 宇宙很大">
+  <article class="scene scene-space" data-name="序 · 宇宙很大">
     <div class="scrim soft"></div>
     <div class="scene-copy center">
       <p class="kicker" data-r style="--i:0">序 · Prologue</p>
@@ -910,16 +1197,24 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
     </div>
   </article>
 
+  <canvas id="snow" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
-  <div class="film-top" aria-hidden="true">
+  <div class="film-top">
     <div class="ft-brand"><i></i>宇宙中心 · 麻旺镇 <span style="opacity:.45">/ MAWANG</span></div>
-    <div class="ft-counter"><span id="counterNow">01</span> / 08</div>
+    <div class="ft-right">
+      <button class="winter-badge" id="btnWinter" type="button" aria-pressed="true" aria-label="切换冰雪节限定镜头" title="冰雪节限定：点击开启 / 关闭">
+        <svg class="flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17"/><path d="M12 6 9.8 4M12 6l2.2-2M12 18l-2.2 2M12 18l2.2 2M6.5 9.2 6 6.2M6.5 14.8 6 17.8M17.5 9.2l.5-3M17.5 14.8l.5 3"/></svg>
+        <span>冰雪节限定</span>
+      </button>
+      <div class="ft-counter"><span id="counterNow">01</span> / <span id="counterTotal">09</span></div>
+    </div>
   </div>
 
   <div class="film-ui">
     <div class="segs" id="segs" role="tablist" aria-label="镜头进度">
+      <button class="seg wseg" type="button" title="冰雪节限定 · 结冰的道路"><i></i></button>
       <button class="seg" type="button" title="序 · 宇宙很大"><i></i></button>
       <button class="seg" type="button" title="01 · 坐标"><i></i></button>
       <button class="seg" type="button" title="02 · 大地"><i></i></button>
@@ -1204,29 +1499,89 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
     }
   }
 
+  /* ---------- Snowfall for the winter-limited shot ---------- */
+  var snowW = 0, snowH = 0, flakes = [];
+  function resizeSnow(){
+    if (!sctx) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    snowW = film.clientWidth; snowH = film.clientHeight;
+    snowCanvas.width = Math.round(snowW * dpr); snowCanvas.height = Math.round(snowH * dpr);
+    snowCanvas.style.width = snowW + 'px'; snowCanvas.style.height = snowH + 'px';
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(34, Math.min(120, Math.round(snowW * snowH / 8200)));
+    flakes = [];
+    for (var i = 0; i < n; i++){
+      flakes.push({
+        x: Math.random() * snowW, y: Math.random() * snowH,
+        r: 0.9 + Math.pow(Math.random(), 2) * 2.6,
+        vy: 26 + Math.random() * 58,
+        vx: -14 - Math.random() * 22,
+        sw: 0.6 + Math.random() * 1.4,
+        ph: Math.random() * 6.283,
+        a: 0.45 + Math.random() * 0.5
+      });
+    }
+  }
+  function drawSnow(t, dt){
+    if (!sctx || cur !== WINTER_IDX || !winterOn || !snowW) return;
+    sctx.clearRect(0, 0, snowW, snowH);
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += (f.vx + Math.sin(t * f.sw + f.ph) * 16) * dt;
+      if (f.y > snowH + 6){ f.y = -6; f.x = Math.random() * snowW; }
+      if (f.x < -6) f.x = snowW + 6;
+      var al = f.a * (0.72 + 0.28 * Math.sin(t * 1.6 * f.sw + f.ph));
+      sctx.beginPath();
+      sctx.fillStyle = 'rgba(236,246,255,' + al.toFixed(3) + ')';
+      sctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      sctx.fill();
+    }
+  }
+
   /* ============================================================
      2. Film engine
      ============================================================ */
   var scenes = $$('.scene', film);
-  var durations = [9.5, 12, 11.5, 12.5, 11.5, 12, 12, 11.5];
-  var names = ['序 · 宇宙很大', '01 · 坐标', '02 · 大地', '03 · 米粮川', '04 · 水系', '05 · 枢纽', '06 · 人间', '终章 · 宇宙很小'];
-  var total = durations.reduce(function(a, b){ return a + b; }, 0);
+  var durations = [12, 9.5, 12, 11.5, 12.5, 11.5, 12, 12, 11.5];
+  var names = ['冰雪节限定 · 结冰的道路', '序 · 宇宙很大', '01 · 坐标', '02 · 大地', '03 · 米粮川', '04 · 水系', '05 · 枢纽', '06 · 人间', '终章 · 宇宙很小'];
+  /* the "winter limited" shot (index 0) can be switched off -> film behaves as the original 8 shots */
+  var WINTER_IDX = 0;
+  var winterOn = true;
+  try { if (window.localStorage.getItem('mw_winter') === '0') winterOn = false; } catch (e) {}
   var segs = $$('.seg', film);
   var counterNow = $('#counterNow');
+  var counterTotal = $('#counterTotal');
   var timeNow = $('#timeNow');
   var timeTotal = $('#timeTotal');
   var sceneName = $('#sceneName');
+  var snowCanvas = $('#snow');
+  var sctx = snowCanvas ? snowCanvas.getContext('2d') : null;
 
   var cur = -1, elapsed = 0, playing = true, ended = false;
 
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function fmt(sec){
     sec = Math.max(0, Math.floor(sec));
     var m = Math.floor(sec / 60), s = sec % 60;
-    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    return pad2(m) + ':' + pad2(s);
+  }
+  function activeList(){
+    var out = [];
+    for (var i = 0; i < scenes.length; i++){
+      if (i === WINTER_IDX && !winterOn) continue;
+      out.push(i);
+    }
+    return out;
+  }
+  function sceneTotal(){
+    var list = activeList(), sum = 0;
+    for (var k = 0; k < list.length; k++) sum += durations[list[k]];
+    return sum;
   }
   function timeBefore(i){
-    var sum = 0;
-    for (var k = 0; k < i; k++) sum += durations[k];
+    var sum = 0, list = activeList();
+    for (var k = 0; k < list.length; k++){ if (list[k] < i) sum += durations[list[k]]; }
     return sum;
   }
   function updateUI(){
@@ -1236,35 +1591,68 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
     var btn = $('#btnPlay');
     btn.setAttribute('aria-label', playing ? '暂停' : (ended ? '重播' : '播放'));
   }
+  function paintStatic(){
+    var list = activeList();
+    timeTotal.textContent = fmt(sceneTotal());
+    counterTotal.textContent = pad2(list.length);
+    for (var j = 0; j < segs.length; j++){
+      var hidden = (j === WINTER_IDX && !winterOn);
+      segs[j].style.display = hidden ? 'none' : '';
+      segs[j].classList.toggle('done', !hidden && j < cur);
+      segs[j].classList.toggle('current', j === cur);
+      segs[j].setAttribute('aria-selected', j === cur ? 'true' : 'false');
+      segs[j].firstElementChild.style.width = (!hidden && j < cur) ? '100%' : '0%';
+    }
+    var pos = list.indexOf(cur);
+    counterNow.textContent = pad2(pos < 0 ? 1 : pos + 1);
+    sceneName.textContent = names[cur];
+    timeNow.textContent = fmt(timeBefore(cur));
+  }
+  function clearSnow(){
+    if (sctx) sctx.clearRect(0, 0, snowW || 0, snowH || 0);
+  }
   function setScene(i){
     i = Math.max(0, Math.min(scenes.length - 1, i));
+    if (i === WINTER_IDX && !winterOn) i = WINTER_IDX + 1;
     cur = i; elapsed = 0; ended = false; playing = true;
     for (var k = 0; k < scenes.length; k++){
       var on = (k === i);
       scenes[k].classList.toggle('is-active', on);
       scenes[k].setAttribute('aria-hidden', on ? 'false' : 'true');
     }
-    for (var j = 0; j < segs.length; j++){
-      segs[j].classList.toggle('done', j < i);
-      segs[j].classList.toggle('current', j === i);
-      segs[j].setAttribute('aria-selected', j === i ? 'true' : 'false');
-      segs[j].firstElementChild.style.width = j < i ? '100%' : '0%';
-    }
-    counterNow.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
-    sceneName.textContent = names[i];
-    timeNow.textContent = fmt(timeBefore(i));
+    var isWinter = (i === WINTER_IDX && winterOn);
+    film.classList.toggle('is-winter', isWinter);
+    if (!isWinter) clearSnow();
+    paintStatic();
     updateUI();
     wake();
   }
   function togglePlay(){
-    if (ended){ setScene(0); return; }
+    if (ended){ setScene(activeList()[0]); return; }
     playing = !playing;
     updateUI();
     wake();
   }
   function go(d){
     if (ended && d > 0) return;
-    setScene(cur + d);
+    var list = activeList();
+    var pos = list.indexOf(cur);
+    if (pos < 0) pos = 0;
+    var np = Math.max(0, Math.min(list.length - 1, pos + d));
+    setScene(list[np]);
+  }
+  function setWinter(on, jumpToWinter){
+    winterOn = !!on;
+    try { window.localStorage.setItem('mw_winter', winterOn ? '1' : '0'); } catch (e) {}
+    var btn = $('#btnWinter');
+    if (btn) btn.setAttribute('aria-pressed', winterOn ? 'true' : 'false');
+    if (!winterOn && cur === WINTER_IDX){
+      setScene(WINTER_IDX + 1);
+    } else if (winterOn && jumpToWinter){
+      setScene(WINTER_IDX);
+    } else {
+      paintStatic();
+    }
   }
 
   /* idle / auto-hide controls */
@@ -1327,6 +1715,13 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
       film.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
+  var btnWinter = $('#btnWinter');
+  if (btnWinter){
+    btnWinter.addEventListener('click', function(){
+      setWinter(!winterOn, true);
+      wake();
+    });
+  }
 
   /* keyboard */
   document.addEventListener('keydown', function(e){
@@ -1412,12 +1807,15 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
     var t = now / 1000;
 
     drawStars(t, dt);
+    drawSnow(t, dt);
 
     if (playing && cur >= 0){
       elapsed += dt;
       if (elapsed >= durations[cur]){
-        if (cur < scenes.length - 1){
-          setScene(cur + 1);
+        var list = activeList();
+        var pos = list.indexOf(cur);
+        if (pos > -1 && pos < list.length - 1){
+          setScene(list[pos + 1]);
         } else {
           elapsed = durations[cur];
           ended = true; playing = false;
@@ -1504,15 +1902,24 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   function fitFilm(){
     if (!supportsSvh) film.style.height = window.innerHeight + 'px';
     resizeStars();
+    resizeSnow();
   }
   fitFilm();
   window.addEventListener('resize', fitFilm);
   window.addEventListener('orientationchange', function(){ setTimeout(fitFilm, 260); });
-  timeTotal.textContent = fmt(total);
+  var wbInit = $('#btnWinter');
+  if (wbInit) wbInit.setAttribute('aria-pressed', winterOn ? 'true' : 'false');
   setScene(0);
-  /* deep link: ?scene=3 jumps to a shot, &pause=1 freezes it */
+  /* deep link: ?scene=3 jumps to a shot, &pause=1 freezes it, &winter=0 turns the winter shot off */
   try {
     var qs = new URLSearchParams(window.location.search);
+    var qWinter = qs.get('winter');
+    if (qWinter === '0' || qWinter === '1'){
+      winterOn = (qWinter === '1');
+      var wb = $('#btnWinter');
+      if (wb) wb.setAttribute('aria-pressed', winterOn ? 'true' : 'false');
+      setScene(winterOn ? WINTER_IDX : WINTER_IDX + 1);
+    }
     var qScene = parseInt(qs.get('scene'), 10);
     if (!isNaN(qScene)){
       setScene(qScene);
