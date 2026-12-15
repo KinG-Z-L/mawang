@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>宇宙中心 · 麻旺镇 | MAWANG TOWN</title>
 <meta name="description" content="宇宙中心·麻旺镇：一份不太正经但尽量准确的乡镇介绍。电影式短片 + 数据卡 + 小镇档案。">
+<meta name="theme-color" content="#05060d">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="宇宙中心·麻旺">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="宇宙中心 · 麻旺镇 | MAWANG TOWN">
+<meta property="og:description" content="一个不太正经的标题，一份认真的介绍：麻旺镇，重庆市酉阳土家族苗族自治县东部的一块坝子。">
+<meta property="og:url" content="https://king-z-l.github.io/mawang/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='20' fill='%23e8b45a'/%3E%3Cellipse cx='32' cy='32' rx='30' ry='10' fill='none' stroke='%23f6d48b' stroke-width='3' transform='rotate(-24 32 32)'/%3E%3C/svg%3E">
 <style>
 /* ============================================================
@@ -27,7 +38,7 @@ body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:var(--sans); font-size:16px; line-height:1.7;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:hidden; -webkit-tap-highlight-color:transparent;
 }
 ::selection{background:rgba(232,180,90,.35); color:#fff}
 img,svg{display:block}
@@ -39,9 +50,10 @@ button{font-family:inherit}
    FILM
    ============================================================ */
 .film{
-  position:relative; width:100%; height:100vh; height:100svh; min-height:600px;
+  position:relative; width:100%; height:100vh; height:100svh;
   overflow:hidden; background:#05060d; isolation:isolate;
   cursor:pointer; user-select:none; -webkit-user-select:none;
+  -webkit-touch-callout:none; touch-action:pan-y;
 }
 .film.idle{cursor:none}
 #stars{position:absolute; inset:0; z-index:0; width:100%; height:100%}
@@ -120,7 +132,7 @@ button{font-family:inherit}
   font:500 12px/1 var(--mono); letter-spacing:.1em; color:#f2dcae;
   padding:8px 13px; border-radius:999px;
   border:1px solid rgba(232,180,90,.3); background:rgba(232,180,90,.08);
-  backdrop-filter:blur(4px); white-space:nowrap;
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); white-space:nowrap;
 }
 
 /* mini stats */
@@ -230,7 +242,7 @@ button{font-family:inherit}
 .film-top{
   position:absolute; top:0; left:0; right:0; z-index:6;
   display:flex; justify-content:space-between; align-items:center; gap:16px;
-  padding:clamp(16px,3vh,26px) clamp(18px,4vw,48px);
+  padding:calc(clamp(16px,3vh,26px) + env(safe-area-inset-top, 0px)) max(clamp(18px,4vw,48px), env(safe-area-inset-right, 0px)) clamp(16px,3vh,26px) max(clamp(18px,4vw,48px), env(safe-area-inset-left, 0px));
   font:500 11.5px/1 var(--mono); letter-spacing:.24em; color:rgba(243,239,230,.58);
   text-transform:uppercase; pointer-events:none;
 }
@@ -241,7 +253,7 @@ button{font-family:inherit}
 
 .film-ui{
   position:absolute; left:0; right:0; bottom:0; z-index:7;
-  padding:0 clamp(16px,4vw,44px) clamp(16px,3vh,24px);
+  padding:0 max(clamp(16px,4vw,44px), env(safe-area-inset-right, 0px)) calc(clamp(16px,3vh,24px) + env(safe-area-inset-bottom, 0px)) max(clamp(16px,4vw,44px), env(safe-area-inset-left, 0px));
   transition:opacity .45s ease, transform .45s ease;
 }
 .film.idle .film-ui{opacity:0; transform:translateY(10px); pointer-events:none}
@@ -264,7 +276,7 @@ button{font-family:inherit}
   border:1px solid rgba(255,255,255,.2); background:rgba(10,12,24,.42);
   color:#f3efe6; display:inline-flex; align-items:center; justify-content:center;
   cursor:pointer; transition:border-color .3s, color .3s, background .3s, transform .3s;
-  backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
 }
 .ib:hover{border-color:var(--gold); color:var(--gold2); background:rgba(232,180,90,.12)}
 .ib:active{transform:scale(.94)}
@@ -308,7 +320,7 @@ button{font-family:inherit}
    NAV
    ============================================================ */
 .nav{
-  position:fixed; top:16px; left:50%; z-index:50;
+  position:fixed; top:calc(12px + env(safe-area-inset-top, 0px)); left:50%; z-index:50;
   display:flex; align-items:center; gap:2px; padding:7px 9px 7px 16px;
   border-radius:999px; border:1px solid rgba(255,255,255,.1);
   background:rgba(9,11,22,.74); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
@@ -334,6 +346,8 @@ button{font-family:inherit}
    ============================================================ */
 .wrap{max-width:1180px; margin:0 auto; padding:0 clamp(20px,5vw,48px)}
 section.block{padding:clamp(84px,11vw,150px) 0; position:relative}
+/* keep anchor targets clear of the fixed nav pill (especially on phones) */
+section[id],.quote,footer{scroll-margin-top:84px}
 .sec-head{max-width:840px; margin-bottom:clamp(38px,5.5vw,68px)}
 .sec-title{
   font-family:var(--serif); font-weight:700; font-size:clamp(30px,4.2vw,52px);
@@ -391,8 +405,8 @@ section.block{padding:clamp(84px,11vw,150px) 0; position:relative}
   border-top:1px solid rgba(232,180,90,.16); border-bottom:1px solid rgba(232,180,90,.16);
   background:rgba(255,255,255,.015);
 }
-.ticker-track{display:flex; width:max-content; animation:marquee 52s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track{display:flex; width:max-content; animation:marquee 52s linear infinite; will-change:transform}
+.ticker:hover .ticker-track,.ticker.paused .ticker-track{animation-play-state:paused}
 .tk-group{display:flex; flex:none}
 .tk-group span{
   font-family:var(--serif); font-weight:700; font-size:clamp(26px,3.6vw,46px); line-height:1.25;
@@ -462,9 +476,9 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
 }
 @media (max-width:760px){
   .dossier-grid,.travel-grid{grid-template-columns:1fr}
-  .scene-copy{padding:88px 22px 118px; justify-content:flex-end}
+  .scene-copy{padding:84px 20px calc(116px + env(safe-area-inset-bottom, 0px)); justify-content:flex-end}
   .scene-copy.right{align-items:flex-start}
-  .scene-copy.center{justify-content:center; padding-bottom:130px}
+  .scene-copy.center{justify-content:center; padding-bottom:calc(126px + env(safe-area-inset-bottom, 0px))}
   .scrim.left,.scrim.right{
     background:linear-gradient(0deg, rgba(4,6,14,.95) 0%, rgba(4,6,14,.82) 40%, rgba(4,6,14,.28) 72%, rgba(4,6,14,.05) 92%);
   }
@@ -488,6 +502,69 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   .title-en{font-size:10px; letter-spacing:.2em}
   .finale-line{font-size:21px; letter-spacing:.02em}
   .finale-note{font-size:12.5px; letter-spacing:.08em}
+  .film-top{font-size:10.5px}
+  .scene-copy{padding-left:18px; padding-right:18px}
+  .quote blockquote{padding:0 22px}
+  section.block{padding:72px 0}
+}
+
+/* ---------- touch devices: bigger hit areas, lighter effects ---------- */
+@media (pointer:coarse){
+  .seg{height:30px}
+  .seg::before,.seg i{top:13px; height:4px}
+  .segs{gap:4px; margin-bottom:8px}
+  .ib{width:44px; height:44px}
+  .ib#btnPlay{width:48px; height:48px}
+  .ib.sound{height:40px; min-width:44px; justify-content:center}
+  .nav{padding:6px 8px 6px 14px}
+  .nav a.nlink{padding:10px 14px}
+  .nav .brand{padding:6px 12px 6px 0}
+  /* SVG-noise grain animation is costly on mobile GPUs: keep it static & lighter */
+  .grain{animation:none; opacity:.055}
+}
+@media (hover:none){
+  .stat:hover,.dcard:hover,.tcard:hover{transform:none; box-shadow:none}
+  .stat:hover{border-color:var(--line)}
+  .dcard:hover{background:rgba(255,255,255,.025)}
+  .stat:active,.dcard:active,.tcard:active{border-color:rgba(232,180,90,.42); transform:scale(.985); transition:transform .15s ease, border-color .15s ease}
+  .btn:active{transform:scale(.97)}
+}
+
+/* ---------- short screens: phone landscape (e.g. 844×390) ---------- */
+@media (max-height:560px){
+  .scene-copy{padding:58px 24px calc(74px + env(safe-area-inset-bottom, 0px)); justify-content:center}
+  .scene-copy.right{align-items:flex-start}
+  .scene-copy.center{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+  .scene h2{font-size:clamp(20px,4.8vh,28px); line-height:1.28}
+  .scene .lead{font-size:13px; line-height:1.7; margin-top:12px; max-width:46em}
+  .kicker{margin-bottom:10px}
+  .mini-stats{margin-top:14px; gap:22px}
+  .mini-stats b{font-size:24px}
+  .mini-stats span{margin-top:5px; font-size:11px}
+  .chips{margin-top:12px}
+  .chips span{padding:6px 10px; font-size:11px}
+  .opener{font-size:clamp(34px,11vh,60px) !important}
+  .opener-sub{font-size:17px; margin-top:12px}
+  .opener-note{margin-top:14px; font-size:11.5px}
+  .mega{font-size:clamp(70px,23vh,120px)}
+  .title-wrap{padding:2px 0}
+  .orbit.o2{display:none}
+  .orbit.o1{width:clamp(190px,44vh,330px)}
+  .title-en{font-size:10px; letter-spacing:.2em; margin-top:2px}
+  .finale-line{font-size:clamp(17px,4.6vh,26px); margin-top:10px; line-height:1.4}
+  .finale-note{margin-top:10px; font-size:11.5px}
+  .finale-actions{margin-top:14px}
+  .btn{padding:10px 20px; font-size:13px}
+  .film-top{padding-top:calc(12px + env(safe-area-inset-top, 0px)); padding-bottom:8px}
+  .scene-name{display:none}
+  .film-ui{padding-bottom:calc(8px + env(safe-area-inset-bottom, 0px))}
+  .segs{margin-bottom:4px}
+  .seg{height:24px}
+  .seg::before,.seg i{top:10px}
+  .ib{width:36px; height:36px}
+  .ib#btnPlay{width:40px; height:40px}
+  .ib.sound{height:32px}
+  .ui-row{min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){
   .grain,.ticker-track,.mist,.flow,.streak,.hut,.orbit .orb-spin,.dawn{animation:none !important}
@@ -512,7 +589,7 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
       <p class="kicker" data-r style="--i:0">序 · Prologue</p>
       <h1 class="opener" data-r style="--i:1">宇宙很大。</h1>
       <p class="opener-sub" data-r style="--i:2">大到 930 亿光年，<br>也装不下一个镇子的传说。</p>
-      <p class="opener-note" data-r style="--i:3">下面这个故事，发生在北纬 28.9°、东经 108.96°</p>
+      <p class="opener-note" data-r style="--i:3">下面这个故事，发生在北纬 28.9°、<span style="white-space:nowrap">东经 108.96°</span></p>
     </div>
   </article>
 
@@ -1201,14 +1278,35 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   }
   film.addEventListener('mousemove', wake);
   var suppressClick = false, suppressTimer = null;
-  film.addEventListener('touchstart', function(){
-    if (film.classList.contains('idle')){
-      suppressClick = true;
-      clearTimeout(suppressTimer);
-      suppressTimer = setTimeout(function(){ suppressClick = false; }, 500);
+  function suppressNextClick(ms){
+    suppressClick = true;
+    clearTimeout(suppressTimer);
+    suppressTimer = setTimeout(function(){ suppressClick = false; }, ms || 500);
+  }
+  /* touch: first tap only wakes the controls; horizontal swipe switches shots */
+  var tStartX = 0, tStartY = 0, tStartT = 0, tTrack = false;
+  film.addEventListener('touchstart', function(e){
+    if (film.classList.contains('idle')) suppressNextClick(500);
+    if (e.touches.length === 1){
+      var t = e.touches[0];
+      tStartX = t.clientX; tStartY = t.clientY; tStartT = Date.now();
+      tTrack = !(e.target.closest && e.target.closest('button, a'));
+    } else {
+      tTrack = false;
     }
     wake();
   }, { passive: true });
+  film.addEventListener('touchend', function(e){
+    if (!tTrack) return;
+    tTrack = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tStartX, dy = t.clientY - tStartY;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tStartT < 700){
+      suppressNextClick(450);
+      go(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+  film.addEventListener('touchcancel', function(){ tTrack = false; }, { passive: true });
   film.addEventListener('mouseleave', function(){ if (playing) film.classList.add('idle'); });
 
   /* clicks */
@@ -1304,9 +1402,12 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
      4. Main loop
      ============================================================ */
   var lastFrame = performance.now();
+  var filmInView = true;
   function loop(now){
     var dt = (now - lastFrame) / 1000;
     lastFrame = now;
+    /* film scrolled out of view: stop canvas + timer to save battery on mobile */
+    if (!filmInView){ requestAnimationFrame(loop); return; }
     if (dt > 0.1) dt = 0.1;
     var t = now / 1000;
 
@@ -1370,6 +1471,20 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
     if (!NOFX) cio.observe(el);
   });
 
+  /* pause heavy animation while off-screen (canvas, marquee) */
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      filmInView = entries[0].isIntersecting;
+      lastFrame = performance.now();
+    }, { threshold: 0.02 }).observe(film);
+    var tickerEl = $('.ticker');
+    if (tickerEl){
+      new IntersectionObserver(function(entries){
+        tickerEl.classList.toggle('paused', !entries[0].isIntersecting);
+      }, { threshold: 0.01 }).observe(tickerEl);
+    }
+  }
+
   var nav = $('#nav');
   var ticking = false;
   window.addEventListener('scroll', function(){
@@ -1384,8 +1499,15 @@ footer{border-top:1px solid var(--line); padding:clamp(48px,6vw,80px) 0 38px}
   /* ============================================================
      6. Boot
      ============================================================ */
-  resizeStars();
-  window.addEventListener('resize', resizeStars);
+  /* height: 100svh is unsupported on older mobile browsers -> fall back to innerHeight */
+  var supportsSvh = !!(window.CSS && window.CSS.supports && window.CSS.supports('height', '100svh'));
+  function fitFilm(){
+    if (!supportsSvh) film.style.height = window.innerHeight + 'px';
+    resizeStars();
+  }
+  fitFilm();
+  window.addEventListener('resize', fitFilm);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitFilm, 260); });
   timeTotal.textContent = fmt(total);
   setScene(0);
   /* deep link: ?scene=3 jumps to a shot, &pause=1 freezes it */
